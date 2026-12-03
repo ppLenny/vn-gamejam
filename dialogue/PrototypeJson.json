@@ -1,1 +1,37 @@
-null
+{
+	"start": {
+		"add_character1":"Anon",
+		"name": "Anon",
+		"expression":"normal",
+		"text" : "Ahh, What A lovely Day!",
+		"next_id" : "another_one",
+	},
+	"another_one": {
+		"add_character2":"Verity",
+		"name": "Verity",
+		"expression":"normal",
+		"text" : "Hey there, It's Me, Verity!",
+		"next_id" : "verityin",
+	},
+	"verityin": {
+		"name": "Anon",
+		"expression":"surprised",
+		"text" : "Woah! Verity?????",
+		"next_id" : "yep"
+	},
+	"yep" : {
+		"name": "Verity",
+		"expression":"normal",
+		"text" : "yep, that's me, Verity!",
+		"next_id" : "chooseone"
+	},
+	"chooseone" : {
+		"text" : "what would you choose?",
+		"choices" : [{"text":"OMGGG IM SUCH A BIGFAN!!!!"},{"text":"i want to #### your ### c### and then ##"},{"text":"ew"}],
+		"next_id" : "end"
+	},
+	"end" : {
+		"remove_character2":"Verity",
+		"remove_character1":"Anon"
+	}
+}

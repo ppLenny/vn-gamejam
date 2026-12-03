@@ -1,9 +1,31 @@
 [gd_scene format=3 uid="uid://r3wyjihq374s"]
 
 [ext_resource type="Script" uid="uid://si28yyh0llv" path="res://scripts/main_ui.gd" id="1_30n6p"]
+[ext_resource type="Script" uid="uid://q1mvame71ib2" path="res://scripts/Stats.gd" id="2_3eijt"]
+[ext_resource type="Texture2D" uid="uid://c2ae33d61n3xi" path="res://icon.svg" id="3_p8rvb"]
+[ext_resource type="PackedScene" uid="uid://cayjtnhbn8o1e" path="res://scenes/characters.tscn" id="3_rbcre"]
+
+[sub_resource type="Resource" id="Resource_e6f67"]
+script = ExtResource("2_3eijt")
+metadata/_custom_type_script = "uid://q1mvame71ib2"
 
 [node name="MainUI" type="CanvasLayer" unique_id=1954096272]
 script = ExtResource("1_30n6p")
+stats = SubResource("Resource_e6f67")
+
+[node name="Characters" type="Control" parent="." unique_id=1692670075]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Characters1" parent="Characters" unique_id=697482112 instance=ExtResource("3_rbcre")]
+position = Vector2(-344, 393)
+
+[node name="Characters2" parent="Characters" unique_id=2095259925 instance=ExtResource("3_rbcre")]
+position = Vector2(1414, 404)
 
 [node name="Screen" type="Control" parent="." unique_id=1993302104]
 layout_mode = 3
@@ -26,11 +48,11 @@ offset_bottom = -39.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Label" type="Label" parent="Screen/VBoxContainer" unique_id=778810340]
+[node name="NameUI" type="Label" parent="Screen/VBoxContainer" unique_id=778810340]
 layout_mode = 2
 text = "Name"
 
-[node name="Label2" type="Label" parent="Screen/VBoxContainer" unique_id=2062826479]
+[node name="TextDialogue" type="Label" parent="Screen/VBoxContainer" unique_id=2062826479]
 layout_mode = 2
 text = "Text Dialogue"
 
@@ -44,12 +66,12 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 2
 
-[node name="Button" type="Button" parent="Screen/HBoxContainer" unique_id=646354286]
+[node name="Skio" type="Button" parent="Screen/HBoxContainer" unique_id=646354286]
 layout_mode = 2
 focus_mode = 0
 text = "Skip"
 
-[node name="Button2" type="Button" parent="Screen/HBoxContainer" unique_id=285138004]
+[node name="Next" type="Button" parent="Screen/HBoxContainer" unique_id=285138004]
 layout_mode = 2
 focus_mode = 0
 text = "Next"
@@ -73,3 +95,74 @@ visible = false
 layout_mode = 2
 focus_mode = 0
 text = "If This Appears, We Are Fucked"
+
+[node name="StatsUI" type="Control" parent="." unique_id=1739814430]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 272.0
+offset_right = -1040.0
+offset_bottom = -255.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="StatsUI" unique_id=1918122557]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -25.0
+offset_right = 61.0
+offset_bottom = -2.0
+text = "STATS"
+
+[node name="GridContainer" type="GridContainer" parent="StatsUI" unique_id=1418365800]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 77.0
+offset_bottom = 131.0
+columns = 2
+
+[node name="TextureRect" type="TextureRect" parent="StatsUI/GridContainer" unique_id=1847924159]
+layout_mode = 2
+texture = ExtResource("3_p8rvb")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="StatsUI/GridContainer" unique_id=1369639582]
+layout_mode = 2
+text = "100"
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/GridContainer" unique_id=203422393]
+layout_mode = 2
+texture = ExtResource("3_p8rvb")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="StatsUI/GridContainer" unique_id=1292989713]
+layout_mode = 2
+text = "100"
+
+[node name="TextureRect3" type="TextureRect" parent="StatsUI/GridContainer" unique_id=487561359]
+layout_mode = 2
+texture = ExtResource("3_p8rvb")
+expand_mode = 2
+
+[node name="Label3" type="Label" parent="StatsUI/GridContainer" unique_id=2074663154]
+layout_mode = 2
+text = "100"
+
+[node name="TextureRect4" type="TextureRect" parent="StatsUI/GridContainer" unique_id=1639866303]
+layout_mode = 2
+texture = ExtResource("3_p8rvb")
+expand_mode = 2
+
+[node name="Label4" type="Label" parent="StatsUI/GridContainer" unique_id=73744394]
+layout_mode = 2
+text = "100"
+
+[node name="TextureRect5" type="TextureRect" parent="StatsUI/GridContainer" unique_id=1135153732]
+layout_mode = 2
+texture = ExtResource("3_p8rvb")
+expand_mode = 2
+
+[node name="Label5" type="Label" parent="StatsUI/GridContainer" unique_id=889894444]
+layout_mode = 2
+text = "100"

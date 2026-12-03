@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cayjtnhbn8o1e"]
+
+[ext_resource type="Texture2D" uid="uid://b0h6vxmta2uj4" path="res://assets/prototype/anon.png" id="1_xty33"]
+[ext_resource type="Texture2D" uid="uid://62vbltbxh8wa" path="res://assets/prototype/verity.png" id="2_5y4gl"]
+
+[node name="Characters" type="Node2D" unique_id=697482112]
+
+[node name="Anon_normal" type="Sprite2D" parent="." unique_id=704069076]
+position = Vector2(-3, -200)
+texture = ExtResource("1_xty33")
+
+[node name="Verity_normal" type="Sprite2D" parent="." unique_id=952922162]
+position = Vector2(9, -200)
+texture = ExtResource("2_5y4gl")
