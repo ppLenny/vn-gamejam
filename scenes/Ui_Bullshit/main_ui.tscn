@@ -9,6 +9,18 @@
 script = ExtResource("2_3eijt")
 metadata/_custom_type_script = "uid://q1mvame71ib2"
 
+[sub_resource type="InputEventKey" id="InputEventKey_rbcre"]
+device = -1
+keycode = 90
+unicode = 122
+
+[sub_resource type="InputEventKey" id="InputEventKey_enfw2"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_rbcre"]
+events = [SubResource("InputEventKey_rbcre"), SubResource("InputEventKey_enfw2")]
+
 [node name="MainUI" type="CanvasLayer" unique_id=1954096272]
 script = ExtResource("1_30n6p")
 stats = SubResource("Resource_e6f67")
@@ -74,6 +86,7 @@ text = "Skip"
 [node name="Next" type="Button" parent="Screen/HBoxContainer" unique_id=285138004]
 layout_mode = 2
 focus_mode = 0
+shortcut = SubResource("Shortcut_rbcre")
 text = "Next"
 
 [node name="Choices" type="VBoxContainer" parent="Screen" unique_id=146652444]
@@ -89,12 +102,6 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ChoiceTemp" type="Button" parent="Screen/Choices" unique_id=1786207384]
-visible = false
-layout_mode = 2
-focus_mode = 0
-text = "If This Appears, We Are Fucked"
 
 [node name="StatsUI" type="Control" parent="." unique_id=1739814430]
 layout_mode = 3
@@ -166,3 +173,12 @@ expand_mode = 2
 [node name="Label5" type="Label" parent="StatsUI/GridContainer" unique_id=889894444]
 layout_mode = 2
 text = "100"
+
+[node name="ChoiceTemp" type="Button" parent="." unique_id=1786207384]
+visible = false
+offset_left = 556.0
+offset_top = 304.0
+offset_right = 802.0
+offset_bottom = 335.0
+focus_mode = 0
+text = "If This Appears, We Are Fucked"

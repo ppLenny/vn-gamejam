@@ -9,3 +9,5 @@ script = ExtResource("1_0wfyh")
 [node name="MainUI" parent="." unique_id=2011723542 instance=ExtResource("1_o5qli")]
 
 [node name="Scenes_to_Changes" type="CanvasLayer" parent="." unique_id=2011089508]
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=163238591]

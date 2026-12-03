@@ -27,8 +27,7 @@
 	},
 	"chooseone" : {
 		"text" : "what would you choose?",
-		"choices" : [{"text":"OMGGG IM SUCH A BIGFAN!!!!"},{"text":"i want to #### your ### c### and then ##"},{"text":"ew"}],
-		"next_id" : "end"
+		"choices" : [{"text":"OMGGG IM SUCH A BIGFAN!!!!", "next_id" : "end"},{"text":"i want to #### your ### c### and then ##", "next_id" : "end"},{"text":"ew", "next_id" : "end"}],
 	},
 	"end" : {
 		"remove_character2":"Verity",

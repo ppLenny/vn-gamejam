@@ -9,8 +9,9 @@ var dialoguejson : JSON = preload("res://dialogue/PrototypeJson.json")
 @onready var NameUI := $Screen/VBoxContainer/NameUI
 @onready var TextDia := $Screen/VBoxContainer/TextDialogue
 @onready var NextButton := $Screen/HBoxContainer/Next
-
+@onready var NextSkip := $Screen/HBoxContainer
 @onready var choiceslist := $Screen/Choices
+@onready var tempbutton = $ChoiceTemp
 
 var data_received = null
 var lines : Dictionary = {}
@@ -51,7 +52,7 @@ func playline() -> void:
 func check_conditions():
 	var addcharacter1 = lines.has("add_character1")
 	var addcharacter2 = lines.has("add_character2")
-	var choices = lines.has("choices")
+	var choices = lines.get("choices")
 	
 	if lines.has("text") == false:
 		pass
@@ -60,7 +61,25 @@ func check_conditions():
 		generate_choices(choices)
 
 func generate_choices(choices_new):
-	pass
+	var how_many_choices = choices_new.size()
+	
+	for i in how_many_choices:
+		var choice_line = choices_new[i]["text"]
+		var choice_answer = choices_new[i]["next_id"]
+		var new_choic_button = tempbutton.duplicate()
+		choiceslist.add_child(new_choic_button)
+		new_choic_button.pressed.connect(on_choice_pressed.bind(choice_answer))
+		new_choic_button.text = choice_line
+		new_choic_button.show()
+	
+	NextSkip.hide()
+
+func on_choice_pressed(next_line):
+	for i in choiceslist.get_children().size():
+		choiceslist.get_child(i).queue_free()
+	
+	get_dialogue(next_line)
+	playline()
 
 func on_dialogue_pressed():
 	get_dialogue(current_line)
