@@ -1,12 +1,12 @@
 extends Node2D
 
-enum days {
-	MINGGU,
-	SENIN,
-	SELASA,
-	RABU,
-	KAMIS,
-	JUMAT
+var days : Dictionary = {
+	"MINGGU":"start1",
+	"SENIN":"start2",
+	"SELASA":"start2",
+	"RABU":"start3",
+	"KAMIS":"start4",
+	"JUMAT":"start5"
 }
 
 var choice_matter : Dictionary = {
