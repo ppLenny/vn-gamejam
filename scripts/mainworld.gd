@@ -15,6 +15,11 @@ var choice_matter : Dictionary = {
 	"Begadang":false,
 }
 
+var brpkali_raka := 0
+var startslots := [0,0,0]
+
+var current_slots_doing := {}
+
 var endings : Dictionary = {
 	"EarnedPass":false,
 	"BarePass":false,

@@ -34,10 +34,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Characters1" parent="Characters" unique_id=697482112 instance=ExtResource("3_rbcre")]
-position = Vector2(-344, 393)
+position = Vector2(-372, 393)
 
 [node name="Characters2" parent="Characters" unique_id=2095259925 instance=ExtResource("3_rbcre")]
-position = Vector2(1414, 404)
+position = Vector2(1409, 393)
 
 [node name="Screen" type="Control" parent="." unique_id=1993302104]
 layout_mode = 3
@@ -54,7 +54,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 21.0
-offset_top = -236.0
+offset_top = -159.0
 offset_right = -21.0
 offset_bottom = -39.0
 grow_horizontal = 2
@@ -63,10 +63,12 @@ grow_vertical = 0
 [node name="NameUI" type="Label" parent="Screen/VBoxContainer" unique_id=778810340]
 layout_mode = 2
 text = "Name"
+horizontal_alignment = 1
 
 [node name="TextDialogue" type="Label" parent="Screen/VBoxContainer" unique_id=2062826479]
 layout_mode = 2
 text = "Text Dialogue"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Screen" unique_id=309640536]
 layout_mode = 1
@@ -103,7 +105,24 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Day" type="Label" parent="Screen" unique_id=354669591]
+layout_mode = 1
+offset_left = 7.0
+offset_top = 9.0
+offset_right = 79.0
+offset_bottom = 32.0
+text = "MONDAY"
+
+[node name="Time" type="Label" parent="Screen" unique_id=1703355920]
+layout_mode = 1
+offset_left = 7.0
+offset_top = 31.0
+offset_right = 79.0
+offset_bottom = 54.0
+text = "Morning"
+
 [node name="StatsUI" type="Control" parent="." unique_id=1739814430]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

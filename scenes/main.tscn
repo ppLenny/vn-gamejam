@@ -2,12 +2,37 @@
 
 [ext_resource type="Script" uid="uid://d0kmtyq7kbify" path="res://scripts/mainworld.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://r3wyjihq374s" path="res://scenes/Ui_Bullshit/main_ui.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://da1kw2h5qf88e" path="res://scripts/scenes_to_changes.gd" id="3_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=792984168]
 script = ExtResource("1_0wfyh")
 
+[node name="Transition" type="CanvasLayer" parent="." unique_id=1688060966]
+layer = 3
+
+[node name="Control" type="Control" parent="Transition" unique_id=1821098814]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Transition/Control" unique_id=1355722543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="MainUI" parent="." unique_id=2011723542 instance=ExtResource("1_o5qli")]
+layer = 2
 
 [node name="Scenes_to_Changes" type="CanvasLayer" parent="." unique_id=2011089508]
+script = ExtResource("3_sugp2")
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=163238591]
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds" unique_id=76343446]

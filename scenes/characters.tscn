@@ -1,14 +1,116 @@
 [gd_scene format=3 uid="uid://cayjtnhbn8o1e"]
 
+[ext_resource type="Script" uid="uid://bgsgkw33p2sug" path="res://scripts/characters.gd" id="1_5y4gl"]
 [ext_resource type="Texture2D" uid="uid://b0h6vxmta2uj4" path="res://assets/prototype/anon.png" id="1_xty33"]
 [ext_resource type="Texture2D" uid="uid://62vbltbxh8wa" path="res://assets/prototype/verity.png" id="2_5y4gl"]
+[ext_resource type="Texture2D" uid="uid://cgmesus1xurrt" path="res://assets/Characters/Dani/Dani_Anxious.png" id="4_pno4m"]
+[ext_resource type="Texture2D" uid="uid://dyv4yaxaeqrbp" path="res://assets/Characters/Dani/Dani_Disappointed.png" id="5_y4f63"]
+[ext_resource type="Texture2D" uid="uid://c04x0mh8n3sqn" path="res://assets/Characters/Dani/Dani_Happy.png" id="6_28mqx"]
+[ext_resource type="Texture2D" uid="uid://c1k8htqscjaan" path="res://assets/Characters/Dani/Dani_Neutral.png" id="7_md26k"]
+[ext_resource type="Texture2D" uid="uid://ck8xehrt32y8o" path="res://assets/Characters/Dani/Dani_Sad.png" id="8_a4apv"]
+[ext_resource type="Texture2D" uid="uid://cuyufttrsdsis" path="res://assets/Characters/Dani/Dani_Uncomfortable.png" id="9_3gedg"]
+[ext_resource type="Texture2D" uid="uid://byergird8jts3" path="res://assets/Characters/Rakha/Rakha_Clueless.png" id="10_vqiws"]
+[ext_resource type="Texture2D" uid="uid://dt51xlt70bgxg" path="res://assets/Characters/Rakha/Rakha_Disappointed.png" id="11_j2t8j"]
+[ext_resource type="Texture2D" uid="uid://dbgmebqtqarfp" path="res://assets/Characters/Rakha/Rakha_Happy1.png" id="12_pk5e8"]
+[ext_resource type="Texture2D" uid="uid://bmqqxl5fp17nh" path="res://assets/Characters/Rakha/Rakha_Happy2.png" id="13_ela17"]
+[ext_resource type="Texture2D" uid="uid://dmigw7oyy0lss" path="res://assets/Characters/Rakha/Rakha_Laughing.png" id="14_87iq2"]
+[ext_resource type="Texture2D" uid="uid://c82iuiy0j2yvi" path="res://assets/Characters/Rakha/Rakha_Neutral.png" id="15_rxeb6"]
+[ext_resource type="Texture2D" uid="uid://cdr8mtbjdwhf4" path="res://assets/Characters/Rakha/Rakha_Serious.png" id="16_3g63r"]
+[ext_resource type="Texture2D" uid="uid://bjvbe6jljta7" path="res://assets/Characters/Rakha/Rakha_wow.png" id="17_r3qo3"]
 
 [node name="Characters" type="Node2D" unique_id=697482112]
+script = ExtResource("1_5y4gl")
 
-[node name="Anon_normal" type="Sprite2D" parent="." unique_id=704069076]
+[node name="Anonnormal" type="Sprite2D" parent="." unique_id=704069076]
+visible = false
 position = Vector2(-3, -200)
 texture = ExtResource("1_xty33")
 
-[node name="Verity_normal" type="Sprite2D" parent="." unique_id=952922162]
+[node name="Veritynormal" type="Sprite2D" parent="." unique_id=952922162]
+visible = false
 position = Vector2(9, -200)
 texture = ExtResource("2_5y4gl")
+
+[node name="DaniAnxious" type="Sprite2D" parent="." unique_id=1610631077]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("4_pno4m")
+
+[node name="DaniDisappointed" type="Sprite2D" parent="." unique_id=1885989831]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("5_y4f63")
+
+[node name="DaniHappy" type="Sprite2D" parent="." unique_id=1755439631]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("6_28mqx")
+
+[node name="DaniNeutral" type="Sprite2D" parent="." unique_id=56498760]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("7_md26k")
+
+[node name="DaniSad" type="Sprite2D" parent="." unique_id=1895283913]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("8_a4apv")
+
+[node name="DaniUncomfortable" type="Sprite2D" parent="." unique_id=1411752948]
+visible = false
+position = Vector2(-0.54081726, -221.5408)
+scale = Vector2(0.21822186, 0.21822186)
+texture = ExtResource("9_3gedg")
+
+[node name="RakhaClueless" type="Sprite2D" parent="." unique_id=1874548588]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("10_vqiws")
+
+[node name="RakhaDisappointed" type="Sprite2D" parent="." unique_id=358764083]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("11_j2t8j")
+
+[node name="RakhaHappy1" type="Sprite2D" parent="." unique_id=2133395079]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("12_pk5e8")
+
+[node name="RakhaHappy2" type="Sprite2D" parent="." unique_id=651504430]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("13_ela17")
+
+[node name="RakhaLaughing" type="Sprite2D" parent="." unique_id=674175360]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("14_87iq2")
+
+[node name="RakhaNeutral" type="Sprite2D" parent="." unique_id=1957017687]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("15_rxeb6")
+
+[node name="RakhaSerious" type="Sprite2D" parent="." unique_id=1314056548]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("16_3g63r")
+
+[node name="RakhaWow" type="Sprite2D" parent="." unique_id=1587774134]
+visible = false
+position = Vector2(-1.9275208, -221.92752)
+scale = Vector2(0.21784422, 0.21784422)
+texture = ExtResource("17_r3qo3")
