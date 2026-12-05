@@ -1,33 +1,33 @@
 extends Node2D
 
-var days : Dictionary = {
-	"MINGGU":"start1",
-	"SENIN":"start2",
-	"SELASA":"start2",
-	"RABU":"start3",
-	"KAMIS":"start4",
-	"JUMAT":"start5"
+var days: Dictionary = {
+	"MINGGU": "start1",
+	"SENIN": "start2",
+	"SELASA": "start2",
+	"RABU": "start3",
+	"KAMIS": "start4",
+	"JUMAT": "start5",
 }
 
-var choice_matter : Dictionary = {
-	"BelajarPerpus":false,
-	"BelajarContekRak":false,
-	"Begadang":false,
+var choice_matter: Dictionary = {
+	"BelajarPerpus": false,
+	"BelajarContekRak": false,
+	"Begadang": false,
 }
 
-var brpkali_raka := 0
-var startslots := [0,0,0]
+var brpkali_raka: int = 0
+var startslots: Array[int] = [0, 0, 0]
 
-var current_slots_doing := {}
+var current_slots_doing: Dictionary = {}
 
-var endings : Dictionary = {
-	"EarnedPass":false,
-	"BarePass":false,
-	"HollowPass":false,
-	"Caught":false,
-	"Fail":false
+var endings: Dictionary = {
+	"EarnedPass": false,
+	"BarePass": false,
+	"HollowPass": false,
+	"Caught": false,
+	"Fail": false,
 }
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
+
+func _ready() -> void:
 	pass # Replace with function body.

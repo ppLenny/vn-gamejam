@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/classroom/teacher.png" id="1_teacher"]
+[ext_resource type="Texture2D" path="res://assets/classroom/student1.png" id="2_student1"]
+[ext_resource type="Texture2D" path="res://assets/classroom/student2.png" id="3_student2"]
+[ext_resource type="Texture2D" path="res://assets/classroom/student3.png" id="4_student3"]
+[ext_resource type="Texture2D" path="res://assets/classroom/student4.png" id="5_student4"]
+[ext_resource type="Texture2D" path="res://assets/classroom/student5.png" id="6_student5"]
+
+[node name="ClassroomCheating" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.55, 0.45, 0.35, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ClassroomArea" type="VBoxContainer" parent="Control/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TeacherRow" type="CenterContainer" parent="Control/MarginContainer/ClassroomArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Teacher" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/TeacherRow"]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+texture = ExtResource("1_teacher")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StudentsRow" type="CenterContainer" parent="Control/MarginContainer/ClassroomArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Students" type="HBoxContainer" parent="Control/MarginContainer/ClassroomArea/StudentsRow"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Student1" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/StudentsRow/Students"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("2_student1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Student2" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/StudentsRow/Students"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("3_student2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Student3" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/StudentsRow/Students"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("4_student3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PlayerRow" type="CenterContainer" parent="Control/MarginContainer/ClassroomArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Characters" type="HBoxContainer" parent="Control/MarginContainer/ClassroomArea/PlayerRow"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Student4" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/PlayerRow/Characters"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("5_student4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Player" type="ColorRect" parent="Control/MarginContainer/ClassroomArea/PlayerRow/Characters"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.2, 0.65, 0.3, 1)
+
+[node name="Label" type="Label" parent="Control/MarginContainer/ClassroomArea/PlayerRow/Characters/Player"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Student5" type="TextureRect" parent="Control/MarginContainer/ClassroomArea/PlayerRow/Characters"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("6_student5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ExamOverlay" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Control" type="Control" parent="ExamOverlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ExamOverlay/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="ExamOverlay/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExamPaper" type="PanelContainer" parent="ExamOverlay/Control/CenterContainer"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ExamOverlay/Control/CenterContainer/ExamPaper"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ExamTitle" type="Label" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Exam Paper"
+horizontal_alignment = 1
+
+[node name="Question1" type="Label" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "1. Question goes here
+Answer: ________"
+autowrap_mode = 3
+
+[node name="Question2" type="Label" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "2. Question goes here
+Answer: ________"
+autowrap_mode = 3
+
+[node name="Question3" type="Label" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "3. Question goes here
+Answer: ________"
+autowrap_mode = 3
+
+[node name="CheatArea" type="ColorRect" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Label" type="Label" parent="ExamOverlay/Control/CenterContainer/ExamPaper/MarginContainer/VBoxContainer/CheatArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Cheating mechanic area"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

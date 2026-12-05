@@ -1,120 +1,135 @@
-extends CanvasLayer
 class_name DialogueMain
+extends CanvasLayer
 
-var dialoguejson : JSON = preload("res://dialogue/PrototypeJson.json")
-@export var stats : StatsDani
-@export var which_start_dialogue : String = "start" 
+const DIALOGUE_JSON: JSON = preload("res://dialogue/PrototypeJson.json")
 
-@onready var screen_ui := $Screen
-@onready var NameUI := $Screen/VBoxContainer/NameUI
-@onready var TextDia := $Screen/VBoxContainer/TextDialogue
-@onready var NextButton := $Screen/HBoxContainer/Next
-@onready var NextSkip := $Screen/HBoxContainer
-@onready var choiceslist := $Screen/Choices
-@onready var tempbutton = $ChoiceTemp
+const CHARACTER_POSITIONS := {
+	"character1": Vector2(208.0, 393.0),
+	"character2": Vector2(925.0, 393.0),
+	"character3": Vector2(),
+}
+const OFFSCREEN_POSITIONS := {
+	"character1": Vector2(-372.0, 393.0),
+	"character2": Vector2(1409.0, 393.0),
+	"character3": Vector2(),
+}
 
-@onready var chrlist = $Characters
+@export var stats: StatsDani
+@export var which_start_dialogue: String = "start"
+
+@onready var screen_ui: Control = $Screen
+@onready var name_ui: Label = $Screen/VBoxContainer/NameUI
+@onready var text_dia: Label = $Screen/VBoxContainer/TextDialogue
+@onready var next_button: Button = $Screen/HBoxContainer/Next
+@onready var next_skip: HBoxContainer = $Screen/HBoxContainer
+@onready var choices_list: VBoxContainer = $Screen/Choices
+@onready var temp_button: Button = $ChoiceTemp
+
+@onready var chrlist: Control = $Characters
 @onready var chr1 = $Characters/Characters1
 @onready var chr2 = $Characters/Characters2
 
 var data_received = null
-var lines : Dictionary = {}
-var is_choicing : bool = false
+var lines: Dictionary = {}
+var current_line: String = ""
+var is_choicing: bool = false
 
-var current_line : String = ""
-var org_characters_positions : Dictionary = {"character1":Vector2(-372.0,393.0),"character2":Vector2(1409.0,393.0),"character3":Vector2()}
-var characters_positions : Dictionary = {"character1":Vector2(208.0, 393.0),"character2":Vector2(925.0,393.0),"character3":Vector2()}
 
-var dialoging : bool = false 
+func _ready() -> void:
+	data_received = DIALOGUE_JSON.data
+	next_button.pressed.connect(on_dialogue_pressed)
 
-func _ready():
-	data_received = dialoguejson.data
-	NextButton.pressed.connect(on_dialogue_pressed)
-	
-	if typeof(data_received) == TYPE_DICTIONARY:
-		print("Data Received")
-		current_line = which_start_dialogue
-		get_dialogue(which_start_dialogue)
-		playline()
-	else:
-		print("Unexpected data")
+	if typeof(data_received) != TYPE_DICTIONARY:
+		push_error("Dialogue JSON must be a Dictionary.")
+		return
 
-func get_dialogue(which_section: String):
+	current_line = which_start_dialogue
+	get_dialogue(which_start_dialogue)
+	playline()
+
+
+func get_dialogue(which_section: String) -> void:
 	lines = data_received.get(which_section, {})
+	if lines.is_empty():
+		push_warning("Dialogue section not found: '%s'" % which_section)
+
 
 func playline() -> void:
 	if lines.is_empty():
 		return
-	print("on it boss")
-	NameUI.text = lines.get("name", "")
-	TextDia.text = lines.get("text", "")
+
+	name_ui.text = lines.get("name", "")
+	text_dia.text = lines.get("text", "")
 	current_line = lines.get("next_id", "")
-	
+
 	check_conditions()
 
-func check_conditions():
-	var choices = lines.get("choices", [])
-	
+
+func check_conditions() -> void:
+	var choices: Array = lines.get("choices", [])
 	if not choices.is_empty():
 		generate_choices(choices)
-	
-	add_character(lines.has("add_character1"),lines.has("add_character2"))
+
+	add_character(lines.has("add_character1"), lines.has("add_character2"))
+
 	for character in chrlist.get_children():
 		character.deactivate()
-		if character.cur_chrname == NameUI.text:
-			character.select_character(NameUI.text,lines.get("expression", ""))
+		if character.cur_chrname == name_ui.text:
+			character.select_character(name_ui.text, lines.get("expression", ""))
 			character.activate()
-	remove_character(lines.has("remove_character1"),lines.has("remove_character2"))
 
-func remove_character(ac1, ac2):
+	remove_character(lines.has("remove_character1"), lines.has("remove_character2"))
+
+
+func remove_character(ac1: bool, ac2: bool) -> void:
 	if ac1:
 		chr1.deactivate()
-		chr1.move_char(org_characters_positions["character1"])
+		chr1.move_char(OFFSCREEN_POSITIONS["character1"])
 	if ac2:
 		chr2.deactivate()
-		chr2.move_char(org_characters_positions["character2"])
+		chr2.move_char(OFFSCREEN_POSITIONS["character2"])
 
-func add_character(ac1, ac2):
+
+func add_character(ac1: bool, ac2: bool) -> void:
+	var expression: String = lines.get("expression", "")
 	if ac1:
-		chr1.select_character(lines.get("add_character1"), lines.get("expression"))
-		chr1.move_char(characters_positions["character1"])
+		chr1.select_character(lines["add_character1"], expression)
+		chr1.move_char(CHARACTER_POSITIONS["character1"])
 	if ac2:
-		chr2.select_character(lines.get("add_character2"), lines.get("expression"))
-		chr2.move_char(characters_positions["character2"])
+		chr2.select_character(lines["add_character2"], expression)
+		chr2.move_char(CHARACTER_POSITIONS["character2"])
 
-func generate_choices(choices_new):
-	var how_many_choices = choices_new.size()
-	
-	for i in how_many_choices:
-		var choice_line = choices_new[i]["text"]
-		var choice_answer = choices_new[i]["next_id"]
-		var new_choic_button = tempbutton.duplicate()
-		choiceslist.add_child(new_choic_button)
-		new_choic_button.pressed.connect(on_choice_pressed.bind(choice_answer))
-		new_choic_button.text = choice_line
-		new_choic_button.show()
-	
-	NextSkip.hide()
+
+func generate_choices(choices_new: Array) -> void:
+	for choice in choices_new:
+		var new_choice_button: Button = temp_button.duplicate()
+		choices_list.add_child(new_choice_button)
+		new_choice_button.pressed.connect(on_choice_pressed.bind(choice["next_id"]))
+		new_choice_button.text = choice["text"]
+		new_choice_button.show()
+
+	next_skip.hide()
 	is_choicing = true
 
-func clear_choices():
-	for i in choiceslist.get_children().size():
-		choiceslist.get_child(i).queue_free()
-	
+
+func clear_choices() -> void:
+	for child in choices_list.get_children():
+		child.queue_free()
+
 	is_choicing = false
 
-func on_choice_pressed(next_line):
+
+func on_choice_pressed(next_line: String) -> void:
 	clear_choices()
 	get_dialogue(next_line)
-	
-	NextSkip.show()
-	
+
+	next_skip.show()
+
 	playline()
 
-func on_dialogue_pressed():
-	if is_choicing:
-		return
-	if current_line.is_empty():
+
+func on_dialogue_pressed() -> void:
+	if is_choicing or current_line.is_empty():
 		return
 	get_dialogue(current_line)
 	playline()
