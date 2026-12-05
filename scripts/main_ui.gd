@@ -13,6 +13,8 @@ var dialoguejson : JSON = preload("res://dialogue/PrototypeJson.json")
 @onready var choiceslist := $Screen/Choices
 @onready var tempbutton = $ChoiceTemp
 
+@export var main_tree : MainTree
+
 @onready var chrlist = $Characters
 @onready var chr1 = $Characters/Characters1
 @onready var chr2 = $Characters/Characters2
@@ -54,9 +56,12 @@ func playline() -> void:
 
 func check_conditions():
 	var choices = lines.get("choices", [])
+	var mainevent = lines.has("event")
 	
 	if not choices.is_empty():
 		generate_choices(choices)
+	if mainevent:
+		main_tree.play_event(lines.get("event", ""))
 	
 	add_character(lines.has("add_character1"),lines.has("add_character2"))
 	for character in chrlist.get_children():
@@ -65,7 +70,7 @@ func check_conditions():
 			character.select_character(NameUI.text,lines.get("expression", ""))
 			character.activate()
 	remove_character(lines.has("remove_character1"),lines.has("remove_character2"))
-
+	
 func remove_character(ac1, ac2):
 	if ac1:
 		chr1.deactivate()

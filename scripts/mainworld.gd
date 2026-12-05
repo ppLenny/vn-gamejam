@@ -1,4 +1,5 @@
 extends Node2D
+class_name MainTree
 
 var days : Dictionary = {
 	"MINGGU":"start1",
@@ -18,8 +19,6 @@ var choice_matter : Dictionary = {
 var brpkali_raka := 0
 var startslots := [0,0,0]
 
-var current_slots_doing := {}
-
 var endings : Dictionary = {
 	"EarnedPass":false,
 	"BarePass":false,
@@ -29,5 +28,5 @@ var endings : Dictionary = {
 }
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
+func play_event(which_event):
 	pass # Replace with function body.

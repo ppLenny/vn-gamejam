@@ -17,8 +17,12 @@ func select_character(chrname : String, chrexp : String):
 			cur_chrname = chrname
 
 func activate():
-	tween = create_tween()
+	
+	scale = Vector2(0.8,1.2)
+	
+	tween = create_tween().set_parallel(true)
 	tween.tween_property(self,"modulate:a", 1, 0.2)
+	tween.tween_property(self,"scale", Vector2(1.0,1.0), 0.3)
 
 func deactivate():
 	tween = create_tween()
