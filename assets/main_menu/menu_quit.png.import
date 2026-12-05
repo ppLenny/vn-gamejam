@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceyj0jxud61ot"
-path="res://.godot/imported/teacher.png-eaf284fa5ffd876b1f3e5c26385e68d8.ctex"
+uid="uid://bfhtvshjn7v3s"
+path="res://.godot/imported/menu_quit.png-21c736174bb9fe6230182e694b06c5ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/classroom/teacher.png"
-dest_files=["res://.godot/imported/teacher.png-eaf284fa5ffd876b1f3e5c26385e68d8.ctex"]
+source_file="res://assets/main_menu/menu_quit.png"
+dest_files=["res://.godot/imported/menu_quit.png-21c736174bb9fe6230182e694b06c5ed.ctex"]
 
 [params]
 

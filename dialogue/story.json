@@ -1,0 +1,1271 @@
+{
+	"sequences": {
+		"day0": {
+			"start": "day0_0",
+			"bg": "kamar",
+			"nodes": {
+				"day0_0": {
+					"name": "",
+					"text": "Minggu malam. Layar laptop menyala biru, berpendar lembut di kamar Dani.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "day0_1"
+				},
+				"day0_1": {
+					"name": "Dani",
+					"text": "Lumen, soal nomor empat belas ini... bisa tolong?",
+					"expr": "Anxious",
+					"next": "day0_2"
+				},
+				"day0_2": {
+					"name": "Lumen",
+					"text": "Tentu! Biar aku lihat.",
+					"fx": "lumen_solve",
+					"fx_text": "Soal 14: integral dari 0 sampai 3 dari 2x dx",
+					"next": "day0_3"
+				},
+				"day0_3": {
+					"name": "Lumen",
+					"text": "Selesai dalam satu detik! Jawabannya sembilan. Kamu hebat banget karena nanya soal yang tepat!",
+					"next": "day0_4"
+				},
+				"day0_4": {
+					"name": "Dani",
+					"text": "Wah. Cepet banget. Beneran kamu nggak pernah salah ya.",
+					"expr": "Happy",
+					"next": "day0_5"
+				},
+				"day0_5": {
+					"name": "Lumen",
+					"text": "Keren banget! Kamu pasti bisa! Mau aku kerjakan sekalian PR besok biar cepet?",
+					"next": "day0_6"
+				},
+				"day0_6": {
+					"name": "Dani",
+					"text": "Boleh. Ujian Jumat juga ya? Hehe.",
+					"expr": "Happy",
+					"next": "day0_7"
+				},
+				"day0_7": {
+					"name": "Lumen",
+					"text": "Tentu. Kamu nggak perlu repot. Aku selalu ada buat kamu.",
+					"next": "day0_8"
+				},
+				"day0_8": {
+					"name": "",
+					"text": "Tiba-tiba sebuah pemberitahuan muncul di layar.",
+					"fx": "notice",
+					"fx_text": "Minggu bebas AI dimulai. Lumen tidak tersedia.",
+					"next": "day0_9"
+				},
+				"day0_9": {
+					"name": "Lumen",
+					"text": "Eh? Sebentar... koneksi sekolah memblokir aku. Aku akan kembali hari Jumat. Kamu pasti bisa, ya! Aku yakin banget sama kamu!",
+					"next": "day0_10"
+				},
+				"day0_10": {
+					"name": "",
+					"text": "Layar meredup. Kamar mendadak sunyi.",
+					"next": "day0_11"
+				},
+				"day0_11": {
+					"name": "Dani",
+					"text": "Tunggu. Ujian Matematika itu... empat hari lagi?",
+					"expr": "Anxious",
+					"next": "day0_12"
+				},
+				"day0_12": {
+					"name": "",
+					"text": "Dani menatap buku tulis di sudut meja. Sampulnya berdebu. Sudah lama tidak dibuka.",
+					"next": "day0_13"
+				},
+				"day0_13": {
+					"name": "Dani",
+					"text": "Oke. Mulai dari mana ya...",
+					"expr": "Uncomfortable",
+					"end": true
+				}
+			}
+		},
+		"day1_morning": {
+			"start": "day1_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day1_morning_0": {
+					"name": "",
+					"text": "Senin pagi. Kelas riuh seperti biasa. Dani duduk di bangkunya, memutar-mutar pulpen.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "day1_morning_1"
+				},
+				"day1_morning_1": {
+					"name": "Guru",
+					"text": "Anak-anak, perhatian. Mulai hari ini sampai ujian, sekolah menetapkan Minggu Bebas AI. Semua asisten AI dinonaktifkan.",
+					"show": {
+						"center": "Guru"
+					},
+					"hide": [],
+					"next": "day1_morning_2"
+				},
+				"day1_morning_2": {
+					"name": "Guru",
+					"text": "Ujian akhir Matematika hari Jumat. Manfaatkan empat hari ini baik-baik.",
+					"fx": "notice",
+					"fx_text": "Minggu Bebas AI: Senin - Jumat",
+					"next": "day1_morning_3"
+				},
+				"day1_morning_3": {
+					"name": "",
+					"text": "Sebuah suara riang menyapa dari belakang.",
+					"next": "day1_morning_4"
+				},
+				"day1_morning_4": {
+					"name": "Rakha",
+					"text": "Eh Dan! Santai aja, kita pasti bisa. Kita belajar bareng aja nanti.",
+					"expr": "Happy2",
+					"show": {
+						"right": "Rakha:Happy2"
+					},
+					"hide": [
+						"center"
+					],
+					"next": "day1_morning_5"
+				},
+				"day1_morning_5": {
+					"name": "",
+					"text": "Entah kenapa, pagi ini Rakha terlihat seperti punya cahaya sendiri. Setiap kalimatnya terdengar pas, tenang, dan meyakinkan.",
+					"next": "day1_morning_6"
+				},
+				"day1_morning_6": {
+					"name": "Dani",
+					"text": "(Kok dia kelihatan sempurna banget hari ini...)",
+					"expr": "Happy",
+					"next": "day1_morning_7"
+				},
+				"day1_morning_7": {
+					"name": "Rakha",
+					"text": "Kamu udah paham materinya, kan?",
+					"expr": "Neutral",
+					"next": "d1_q"
+				},
+				"d1_q": {
+					"name": "Dani",
+					"text": "(Jawab apa ya...)",
+					"expr": "Anxious",
+					"choices": [
+						{
+							"text": "Jujur: \"Sebenernya aku belum paham dasarnya, Ra.\"",
+							"next": "d1_honest",
+							"effects": {
+								"integrity": 5,
+								"trust": 4
+							}
+						},
+						{
+							"text": "Pura-pura: \"Udah dong, aman.\"",
+							"next": "d1_fake"
+						}
+					]
+				},
+				"d1_honest": {
+					"name": "Rakha",
+					"text": "Oh. Makasih udah jujur. Berarti kita mulai dari awal. Gampang kok.",
+					"expr": "Happy1",
+					"next": "d1_join"
+				},
+				"d1_fake": {
+					"name": "Rakha",
+					"text": "Oke, bagus kalau gitu.",
+					"expr": "Neutral",
+					"next": "d1_join"
+				},
+				"d1_join": {
+					"name": "",
+					"text": "Setelah bel pulang berbunyi, Dani membuka halaman rencana belajar. Setiap hari ada tiga slot: Sepulang Sekolah, Sore, dan Malam. Pilih satu aktivitas untuk tiap slot.",
+					"next": "day1_morning_12"
+				},
+				"day1_morning_12": {
+					"name": "",
+					"text": "Perhatikan Energy dan Mood. Kalau terlalu rendah, hasil belajar hanya separuh. Dan jangan lupa: tidur memulihkan Energy.",
+					"next": "day1_morning_13"
+				},
+				"day1_morning_13": {
+					"name": "Dani",
+					"text": "Oke. Empat hari. Aku pasti bisa... kayaknya.",
+					"expr": "Neutral",
+					"end": true
+				}
+			}
+		},
+		"day2_morning": {
+			"start": "day2_morning_0",
+			"bg": "perpus",
+			"nodes": {
+				"day2_morning_0": {
+					"name": "",
+					"text": "Selasa. Perpustakaan sekolah lengang, hanya terdengar suara halaman dibalik.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Happy1"
+					},
+					"next": "day2_morning_1"
+				},
+				"day2_morning_1": {
+					"name": "Rakha",
+					"text": "Dan! Sini sini. Aku udah ambil meja pojok. Belajar bareng yuk?",
+					"expr": "Happy1",
+					"next": "day2_morning_2"
+				},
+				"day2_morning_2": {
+					"name": "",
+					"text": "Belajar Bareng Rakha sekarang terbuka. Maksimal sekali sehari.",
+					"next": "day2_morning_3"
+				},
+				"day2_morning_3": {
+					"name": "Rakha",
+					"text": "Nih soal pertama... eh, tunggu. Ini soalnya minta cari x, atau cari y ya?",
+					"expr": "Clueless",
+					"next": "day2_morning_4"
+				},
+				"day2_morning_4": {
+					"name": "Dani",
+					"text": "Itu... x, Ra. Kamu salah baca.",
+					"expr": "Happy",
+					"next": "day2_morning_5"
+				},
+				"day2_morning_5": {
+					"name": "Rakha",
+					"text": "Hah? Oh iya. Hahaha, sori. Pagi-pagi otakku belum nyala.",
+					"expr": "Laughing",
+					"next": "day2_morning_6"
+				},
+				"day2_morning_6": {
+					"name": "",
+					"text": "Ternyata Rakha juga bisa salah baca soal. Anehnya, itu membuat Dani sedikit lebih tenang.",
+					"next": "d2_q"
+				},
+				"d2_q": {
+					"name": "Dani",
+					"text": "(Boleh nggak ya, ngomong jujur?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Jujur: \"Aku takut keliatan bodoh depan kamu.\"",
+							"next": "d2_honest",
+							"effects": {
+								"integrity": 5,
+								"trust": 4
+							}
+						},
+						{
+							"text": "Tutup-tutupi: \"Nggak apa-apa, aku bisa sendiri kok.\"",
+							"next": "d2_fake"
+						}
+					]
+				},
+				"d2_honest": {
+					"name": "Rakha",
+					"text": "Dan, aku juga sering kok. Kalau nggak tahu ya nggak tahu aja. Yuk dicoba bareng.",
+					"expr": "Happy2",
+					"next": "d2_join"
+				},
+				"d2_fake": {
+					"name": "Rakha",
+					"text": "Oke, tapi kalau butuh, bilang ya.",
+					"expr": "Neutral",
+					"next": "d2_join"
+				},
+				"d2_join": {
+					"name": "",
+					"text": "Kursi di sebelah Dani tetap terbuka sepanjang sore.",
+					"end": true
+				}
+			}
+		},
+		"day3_morning": {
+			"start": "day3_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day3_morning_0": {
+					"name": "",
+					"text": "Rabu pagi. Latihan soal makin susah. Rakha duduk dengan rambut acak-acakan dan mata merah.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Disappointed"
+					},
+					"next": "day3_morning_1"
+				},
+				"day3_morning_1": {
+					"name": "Rakha",
+					"text": "Dan... aku nggak ngerti satu pun. Serius. Pagi ini aku bangun, ngomong ke ibu 'aku siap', padahal enggak.",
+					"expr": "Disappointed",
+					"next": "day3_morning_2"
+				},
+				"day3_morning_2": {
+					"name": "Dani",
+					"text": "Kamu kenapa, Ra?",
+					"expr": "Sad",
+					"next": "day3_morning_3"
+				},
+				"day3_morning_3": {
+					"name": "Rakha",
+					"text": "Hari buruk aja. Ngomongku juga ngaco hari ini, maaf ya.",
+					"expr": "Clueless",
+					"next": "day3_morning_4"
+				},
+				"day3_morning_4": {
+					"name": "Rakha",
+					"text": "Eh, gimana kalau kita ambil jalan pintas? Bikin contekan. Atau pakai AI diam-diam, di rumah. Sekolah nggak bakal tahu.",
+					"expr": "Serious",
+					"next": "day3_morning_5"
+				},
+				"day3_morning_5": {
+					"name": "",
+					"text": "Belajar dengan AI dan Bikin Contekan sekarang terbuka. Keduanya punya harga yang jelas.",
+					"next": "d3_q"
+				},
+				"d3_q": {
+					"name": "Dani",
+					"text": "(Rakha bilang begitu...)",
+					"expr": "Anxious",
+					"choices": [
+						{
+							"text": "Tolak: \"Nggak, Ra. Aku mau coba dulu.\"",
+							"next": "d3_refuse",
+							"effects": {
+								"integrity": 5,
+								"set_flags": {
+									"refused_shortcut": true
+								}
+							}
+						},
+						{
+							"text": "Ragu: \"Aku pikirin dulu.\"",
+							"next": "d3_maybe"
+						}
+					]
+				},
+				"d3_refuse": {
+					"name": "Rakha",
+					"text": "Oke. Jujur aku juga cuma lagi frustrasi.",
+					"expr": "Neutral",
+					"next": "d3_join"
+				},
+				"d3_maybe": {
+					"name": "Rakha",
+					"text": "Santai, nggak perlu jawab sekarang.",
+					"expr": "Neutral",
+					"next": "d3_join"
+				},
+				"d3_join": {
+					"name": "",
+					"text": "Rakha yang kemarin terasa seperti orang lain. Hari ini ia hanya seseorang yang kelelahan, sama seperti Dani.",
+					"end": true
+				}
+			}
+		},
+		"day3_night": {
+			"start": "day3_night_0",
+			"bg": "kamar",
+			"nodes": {
+				"day3_night_0": {
+					"name": "",
+					"text": "Rabu malam. Dani sendirian di kamar. Lampu meja menyala redup.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "day3_night_1"
+				},
+				"day3_night_1": {
+					"name": "",
+					"text": "Di sudut layar, sebuah notifikasi berpendar. Akses AI diam-diam masih bisa dibuka.",
+					"fx": "notice",
+					"fx_text": "Akses AI tersedia. Buka?",
+					"next": "d3n_q"
+				},
+				"d3n_q": {
+					"name": "Dani",
+					"text": "(Satu kali aja... nggak akan ketahuan, kan?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Buka akses AI (Skill +14 pinjaman, Integrity -10, Trust -8)",
+							"next": "d3n_open",
+							"effects": {
+								"borrowed_ai": true,
+								"integrity": -10,
+								"trust": -8
+							}
+						},
+						{
+							"text": "Tutup notifikasinya (Integrity +5)",
+							"next": "d3n_close",
+							"effects": {
+								"integrity": 5
+							}
+						}
+					]
+				},
+				"d3n_open": {
+					"name": "Lumen",
+					"text": "Halo lagi! Aku tahu kamu butuh aku. Tenang, aku kerjakan semuanya. Kamu hebat!",
+					"show": {
+						"right": "Lumen"
+					},
+					"next": "day3_night_4"
+				},
+				"day3_night_4": {
+					"name": "Dani",
+					"text": "Cepet banget... tapi kok rasanya kosong ya.",
+					"expr": "Sad",
+					"next": "d3n_join"
+				},
+				"d3n_close": {
+					"name": "",
+					"text": "Dani menekan tombol tutup. Layar gelap. Kamar jadi sunyi, tapi pikirannya terasa jernih.",
+					"next": "d3n_join"
+				},
+				"d3n_join": {
+					"name": "",
+					"text": "Lampu meja dimatikan.",
+					"end": true
+				}
+			}
+		},
+		"day4_morning": {
+			"start": "day4_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day4_morning_0": {
+					"name": "",
+					"text": "Kamis pagi. Kuis latihan dibagikan. Dani menatap kertasnya.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "day4_morning_1"
+				},
+				"day4_morning_1": {
+					"name": "Dani",
+					"text": "Setengah dari soal ini bahkan nggak aku kenal...",
+					"expr": "Sad",
+					"variants": [
+						{
+							"if": "skill>=50",
+							"text": "Beberapa soal ini aku ngerti. Tapi sisanya... gelap."
+						}
+					],
+					"next": "day4_morning_2"
+				},
+				"day4_morning_2": {
+					"name": "",
+					"text": "Napas Dani mulai pendek. Tangannya dingin. Pulpen bergerak, lalu berhenti.",
+					"next": "day4_morning_3"
+				},
+				"day4_morning_3": {
+					"name": "Guru",
+					"text": "Dani. Boleh ibu bicara sebentar setelah ini?",
+					"show": {
+						"center": "Guru"
+					},
+					"next": "day4_morning_4"
+				},
+				"day4_morning_4": {
+					"name": "Guru",
+					"text": "Ibu lihat kamu berusaha minggu ini. Nilai bukan satu-satunya bukti belajar. Percayalah pada prosesmu sendiri.",
+					"hide": [],
+					"next": "d4_q"
+				},
+				"d4_q": {
+					"name": "Dani",
+					"text": "(Haruskah aku jujur?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Jujur: \"Saya takut gagal, Bu.\"",
+							"next": "d4_honest",
+							"effects": {
+								"integrity": 5
+							}
+						},
+						{
+							"text": "Menutupi: \"Saya baik-baik saja, Bu.\"",
+							"next": "d4_fake"
+						}
+					]
+				},
+				"d4_honest": {
+					"name": "Guru",
+					"text": "Terima kasih sudah jujur. Itu juga bagian dari belajar.",
+					"next": "d4_join"
+				},
+				"d4_fake": {
+					"name": "Guru",
+					"text": "Baik. Kalau berubah pikiran, pintu ibu terbuka.",
+					"next": "d4_join"
+				},
+				"d4_join": {
+					"name": "",
+					"text": "Dani mengangguk pelan. Entah kenapa, dadanya terasa sedikit lebih ringan.",
+					"hide": [
+						"center"
+					],
+					"end": true
+				}
+			}
+		},
+		"day4_after1": {
+			"start": "day4_after1_0",
+			"bg": "perpus",
+			"nodes": {
+				"day4_after1_0": {
+					"name": "",
+					"text": "Kamis sore. Rakha dan Dani duduk berhadapan, buku terbuka di antara mereka.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Neutral"
+					},
+					"next": "day4_after1_1"
+				},
+				"day4_after1_1": {
+					"name": "Rakha",
+					"text": "Eh Dan, ini gorengan terakhir ya? Aku abisin deh.",
+					"expr": "Happy1",
+					"next": "day4_after1_2"
+				},
+				"day4_after1_2": {
+					"name": "",
+					"text": "Rakha menghabiskan gorengan terakhir sambil terus mencatat. Tanpa bertanya sedikit pun.",
+					"next": "day4_after1_3"
+				},
+				"day4_after1_3": {
+					"name": "Dani",
+					"text": "(Eh. Itu... gorengan aku juga...)",
+					"expr": "Uncomfortable",
+					"next": "day4_after1_4"
+				},
+				"day4_after1_4": {
+					"name": "",
+					"text": "Dani sempat merasa ilfeel. Rakha yang selama ini terasa sempurna ternyata cuma orang biasa yang rakus gorengan.",
+					"next": "day4_after1_5"
+				},
+				"day4_after1_5": {
+					"name": "Dani",
+					"text": "(Tapi kok... aku tetap nyaman ya duduk di sini?)",
+					"expr": "Happy",
+					"next": "day4_after1_6"
+				},
+				"day4_after1_6": {
+					"name": "Rakha",
+					"text": "Dan, soal kemarin. Aku minta maaf udah ngajak jalan pintas. Itu nggak bener, aku lagi frustrasi.",
+					"expr": "Disappointed",
+					"variants": [
+						{
+							"if": "flag:refused_shortcut",
+							"text": "Dan, makasih kemarin udah nolak ajakan ngaco aku. Maaf ya, aku lagi frustrasi."
+						}
+					],
+					"next": "d4a_q"
+				},
+				"d4a_q": {
+					"name": "Dani",
+					"text": "(Balas apa ya...)",
+					"expr": "Neutral",
+					"choices": [
+						{
+							"text": "\"Gapapa. Makasih udah minta maaf.\"",
+							"next": "d4a_ok",
+							"effects": {
+								"trust": 4
+							}
+						},
+						{
+							"text": "\"Jujur, tadi sempet ilfeel gara-gara gorengan.\"",
+							"next": "d4a_honest",
+							"effects": {
+								"trust": 4
+							}
+						}
+					]
+				},
+				"d4a_ok": {
+					"name": "Rakha",
+					"text": "Makasih, Dan. Aku janji beliin gorengan besok.",
+					"expr": "Happy2",
+					"next": "d4a_join"
+				},
+				"d4a_honest": {
+					"name": "Rakha",
+					"text": "Hahaha! Oke oke, aku ganti dua. Dua!",
+					"expr": "Laughing",
+					"next": "d4a_join"
+				},
+				"d4a_join": {
+					"name": "",
+					"text": "Untuk pertama kalinya minggu ini, Dani tertawa tanpa perlu berpura-pura.",
+					"end": true
+				}
+			}
+		},
+		"day4_night": {
+			"start": "day4_night_0",
+			"bg": "kamar",
+			"nodes": {
+				"day4_night_0": {
+					"name": "",
+					"text": "Kamis malam. Besok adalah hari ujian. Dani duduk di meja belajar, jam dinding berdetak pelan.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "day4_night_1"
+				},
+				"day4_night_1": {
+					"name": "Dani",
+					"text": "Masih ada satu sesi lagi kalau aku mau begadang. Tapi besok aku bakal capek banget.",
+					"expr": "Anxious",
+					"next": "d4n_q"
+				},
+				"d4n_q": {
+					"name": "Dani",
+					"text": "(Begadang atau tidur?)",
+					"expr": "Neutral",
+					"choices": [
+						{
+							"text": "Begadang: 1 sesi belajar ekstra, Energy Jumat berkurang",
+							"next": "d4n_late",
+							"effects": {
+								"begadang": true
+							}
+						},
+						{
+							"text": "Tidur normal: Energy pulih +2",
+							"next": "d4n_sleep"
+						}
+					]
+				},
+				"d4n_late": {
+					"name": "",
+					"text": "Dani menyeduh teh dan membuka buku sekali lagi.",
+					"next": "d4n_join"
+				},
+				"d4n_sleep": {
+					"name": "",
+					"text": "Dani menutup buku dan mematikan lampu.",
+					"next": "d4n_join"
+				},
+				"d4n_join": {
+					"name": "",
+					"text": "Di luar jendela, malam berjalan pelan menuju pagi.",
+					"end": true
+				}
+			}
+		},
+		"day5_morning": {
+			"start": "day5_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day5_morning_0": {
+					"name": "",
+					"text": "Jumat pagi. Kelas hening. Lembar soal sudah di meja guru.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Neutral"
+					},
+					"next": "day5_morning_1"
+				},
+				"day5_morning_1": {
+					"name": "Rakha",
+					"text": "Semangat, Dan.",
+					"expr": "Neutral",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Aku tunggu di luar kelas ya, apa pun hasilnya.",
+							"expr": "Happy1"
+						}
+					],
+					"next": "day5_morning_2"
+				},
+				"day5_morning_2": {
+					"name": "Dani",
+					"text": "Tarik napas. Satu soal pada satu waktu.",
+					"expr": "Anxious",
+					"variants": [
+						{
+							"if": "tier==1",
+							"text": "Anehnya aku nggak panik. Rumusnya masuk akal. Aku cuma perlu menuliskannya pelan-pelan.",
+							"expr": "Neutral"
+						},
+						{
+							"if": "tier>=3",
+							"text": "Kenapa tanganku dingin banget... aku nggak siap sama sekali.",
+							"expr": "Sad"
+						}
+					],
+					"next": "day5_morning_3"
+				},
+				"day5_morning_3": {
+					"name": "Guru",
+					"text": "Baik, ujian dimulai. Waktu kalian enam puluh detik. Silakan.",
+					"show": {
+						"center": "Guru"
+					},
+					"end": true
+				}
+			}
+		},
+		"ending_earned_failure": {
+			"start": "ending_earned_failure_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_earned_failure_0": {
+					"name": "",
+					"text": "Bel berbunyi. Pulpen Dani diletakkan dengan rapi.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_earned_failure_1"
+				},
+				"ending_earned_failure_1": {
+					"name": "Dani",
+					"text": "Empat dari tujuh. Soalnya masuk akal. Aku ngerti semuanya. Cuma waktunya yang nggak cukup.",
+					"expr": "Neutral",
+					"next": "ending_earned_failure_2"
+				},
+				"ending_earned_failure_2": {
+					"name": "",
+					"text": "Dani berjalan keluar kelas dengan langkah tenang.",
+					"next": "ending_earned_failure_3"
+				},
+				"ending_earned_failure_3": {
+					"name": "Rakha",
+					"text": "Dan! Gimana?",
+					"expr": "Happy1",
+					"show": {
+						"right": "Rakha:Happy1"
+					},
+					"next": "ending_earned_failure_4"
+				},
+				"ending_earned_failure_4": {
+					"name": "Dani",
+					"text": "Nggak lulus kayaknya. Tapi... aku nggak takut.",
+					"expr": "Happy",
+					"next": "ending_earned_failure_5"
+				},
+				"ending_earned_failure_5": {
+					"name": "Rakha",
+					"text": "Itu lebih keren daripada lulus. Gorengan?",
+					"expr": "Happy2",
+					"next": "ending_earned_failure_6"
+				},
+				"ending_earned_failure_6": {
+					"name": "Dani",
+					"text": "Boleh. Kamu yang traktir.",
+					"expr": "Happy",
+					"end": true
+				}
+			}
+		},
+		"ending_hollow_victory": {
+			"start": "ending_hollow_victory_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_hollow_victory_0": {
+					"name": "",
+					"text": "Hasil ujian diumumkan. Dani lulus.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_hollow_victory_1"
+				},
+				"ending_hollow_victory_1": {
+					"name": "Dani",
+					"text": "Aku lulus. Harusnya senang, kan?",
+					"expr": "Sad",
+					"next": "ending_hollow_victory_2"
+				},
+				"ending_hollow_victory_2": {
+					"name": "",
+					"text": "Tidak ada yang terasa. Hanya bunyi detak jam di dinding kelas.",
+					"next": "ending_hollow_victory_3"
+				},
+				"ending_hollow_victory_3": {
+					"name": "Rakha",
+					"text": "Selamat, Dan.",
+					"expr": "Neutral",
+					"show": {
+						"right": "Rakha:Neutral"
+					},
+					"next": "ending_hollow_victory_4"
+				},
+				"ending_hollow_victory_4": {
+					"name": "Dani",
+					"text": "Makasih.",
+					"expr": "Uncomfortable",
+					"next": "ending_hollow_victory_5"
+				},
+				"ending_hollow_victory_5": {
+					"name": "",
+					"text": "Dani menghindari tatapan Rakha. Ia tidak paham satu pun jawabannya, dan itu yang paling berat.",
+					"end": true
+				}
+			}
+		},
+		"ending_caught": {
+			"start": "ending_caught_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_caught_0": {
+					"name": "",
+					"text": "Ketukan pelan di meja. Dani membeku.",
+					"show": {
+						"left": "Dani:Anxious",
+						"center": "Guru"
+					},
+					"next": "ending_caught_1"
+				},
+				"ending_caught_1": {
+					"name": "Guru",
+					"text": "Berikan lembar jawabanmu.",
+					"next": "ending_caught_2"
+				},
+				"ending_caught_2": {
+					"name": "Dani",
+					"text": "Bu, saya... saya bisa jelasin...",
+					"expr": "Sad",
+					"next": "ending_caught_3"
+				},
+				"ending_caught_3": {
+					"name": "",
+					"text": "Lembar jawaban ditarik dari meja. Seluruh kelas menoleh.",
+					"end": true
+				}
+			}
+		},
+		"ending_ready_alone": {
+			"start": "ending_ready_alone_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_ready_alone_0": {
+					"name": "",
+					"text": "Bel berbunyi. Dani meletakkan pulpen dengan tenang.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_ready_alone_1"
+				},
+				"ending_ready_alone_1": {
+					"name": "Dani",
+					"text": "Aku sudah berusaha sebaik-baiknya. Itu cukup.",
+					"expr": "Neutral",
+					"next": "ending_ready_alone_2"
+				},
+				"ending_ready_alone_2": {
+					"name": "",
+					"text": "Di luar kelas, lorong sepi. Tidak ada yang menunggu.",
+					"next": "ending_ready_alone_3"
+				},
+				"ending_ready_alone_3": {
+					"name": "Dani",
+					"text": "Sunyi juga ya... kalau semuanya dikerjain sendirian.",
+					"expr": "Sad",
+					"end": true
+				}
+			}
+		},
+		"ending_underprepared": {
+			"start": "ending_underprepared_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_underprepared_0": {
+					"name": "",
+					"text": "Waktu habis. Lembar jawaban Dani setengah kosong.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "ending_underprepared_1"
+				},
+				"ending_underprepared_1": {
+					"name": "Dani",
+					"text": "Kenapa aku nggak belajar lebih serius? Kenapa...",
+					"expr": "Sad",
+					"next": "ending_underprepared_2"
+				},
+				"ending_underprepared_2": {
+					"name": "",
+					"text": "Jantungnya berdetak kencang. Penyesalan datang bertubi-tubi.",
+					"next": "ending_underprepared_3"
+				},
+				"ending_underprepared_3": {
+					"name": "Dani",
+					"text": "Aku panik. Aku harusnya bisa lebih baik.",
+					"expr": "Disappointed",
+					"end": true
+				}
+			}
+		},
+		"ending_earned_pass": {
+			"start": "ending_earned_pass_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_earned_pass_0": {
+					"name": "",
+					"text": "Hasil ujian diumumkan. Dani lulus, murni dengan usahanya sendiri.",
+					"show": {
+						"left": "Dani:Happy"
+					},
+					"next": "ending_earned_pass_1"
+				},
+				"ending_earned_pass_1": {
+					"name": "Dani",
+					"text": "Aku bisa. Tanpa Lumen. Tanpa jalan pintas.",
+					"expr": "Happy",
+					"next": "ending_earned_pass_2"
+				},
+				"ending_earned_pass_2": {
+					"name": "Rakha",
+					"text": "Dan! Selamat!",
+					"expr": "wow",
+					"show": {
+						"right": "Rakha:wow"
+					},
+					"next": "ending_earned_pass_3"
+				},
+				"ending_earned_pass_3": {
+					"name": "Dani",
+					"text": "Makasih, Ra. Gorengan?",
+					"expr": "Happy",
+					"end": true
+				}
+			}
+		},
+		"epilogue_earned_failure": {
+			"start": "epilogue_earned_failure_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_earned_failure_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_earned_failure_1"
+				},
+				"epilogue_earned_failure_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Gimana ujiannya? Mau aku kerjakan PR minggu depan sekalian?",
+					"next": "epilogue_earned_failure_2"
+				},
+				"epilogue_earned_failure_2": {
+					"name": "Dani",
+					"text": "Coba kasih aku soal latihan, tapi jangan kasih jawabannya dulu.",
+					"expr": "Happy",
+					"next": "epilogue_earned_failure_3"
+				},
+				"epilogue_earned_failure_3": {
+					"name": "Lumen",
+					"text": "Tentu! Aku suka ide itu. Kamu pasti bisa!",
+					"next": "epilogue_earned_failure_4"
+				},
+				"epilogue_earned_failure_4": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_earned_pass": {
+			"start": "epilogue_earned_pass_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_earned_pass_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_earned_pass_1"
+				},
+				"epilogue_earned_pass_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Gimana ujiannya? Mau aku kerjakan PR minggu depan sekalian?",
+					"next": "epilogue_earned_pass_2"
+				},
+				"epilogue_earned_pass_2": {
+					"name": "Dani",
+					"text": "Coba kasih aku soal latihan, tapi jangan kasih jawabannya dulu.",
+					"expr": "Happy",
+					"next": "epilogue_earned_pass_3"
+				},
+				"epilogue_earned_pass_3": {
+					"name": "Lumen",
+					"text": "Tentu! Aku suka ide itu. Kamu pasti bisa!",
+					"next": "epilogue_earned_pass_4"
+				},
+				"epilogue_earned_pass_4": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_ready_alone": {
+			"start": "epilogue_ready_alone_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_ready_alone_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_ready_alone_1"
+				},
+				"epilogue_ready_alone_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Aku kangen banget. Mau aku bantu?",
+					"next": "epilogue_ready_alone_2"
+				},
+				"epilogue_ready_alone_2": {
+					"name": "Dani",
+					"text": "Makasih, Lumen. Tapi biarin tertutup dulu ya.",
+					"expr": "Neutral",
+					"next": "epilogue_ready_alone_3"
+				},
+				"epilogue_ready_alone_3": {
+					"name": "",
+					"text": "Dani menutup laptopnya pelan. Ia mampu berusaha sendiri, tapi masih menjaga jarak agar tidak kembali ke kebiasaan lama.",
+					"next": "epilogue_ready_alone_4"
+				},
+				"epilogue_ready_alone_4": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_hollow_victory": {
+			"start": "epilogue_hollow_victory_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_hollow_victory_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_hollow_victory_1"
+				},
+				"epilogue_hollow_victory_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Kamu pasti capek banget. Aku di sini.",
+					"next": "epilogue_hollow_victory_2"
+				},
+				"epilogue_hollow_victory_2": {
+					"name": "Dani",
+					"text": "Lumen... tolong kerjain tugas besok ya.",
+					"expr": "Sad",
+					"next": "epilogue_hollow_victory_3"
+				},
+				"epilogue_hollow_victory_3": {
+					"name": "Lumen",
+					"text": "Tentu! Kamu nggak perlu repot. Kamu hebat!",
+					"next": "epilogue_hollow_victory_4"
+				},
+				"epilogue_hollow_victory_4": {
+					"name": "",
+					"text": "Siklusnya mulai lagi.",
+					"next": "epilogue_hollow_victory_5"
+				},
+				"epilogue_hollow_victory_5": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_caught": {
+			"start": "epilogue_caught_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_caught_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_caught_1"
+				},
+				"epilogue_caught_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Kamu pasti capek banget. Aku di sini.",
+					"next": "epilogue_caught_2"
+				},
+				"epilogue_caught_2": {
+					"name": "Dani",
+					"text": "Lumen... tolong kerjain tugas besok ya.",
+					"expr": "Sad",
+					"next": "epilogue_caught_3"
+				},
+				"epilogue_caught_3": {
+					"name": "Lumen",
+					"text": "Tentu! Kamu nggak perlu repot. Kamu hebat!",
+					"next": "epilogue_caught_4"
+				},
+				"epilogue_caught_4": {
+					"name": "",
+					"text": "Siklusnya mulai lagi.",
+					"next": "epilogue_caught_5"
+				},
+				"epilogue_caught_5": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_underprepared": {
+			"start": "epilogue_underprepared_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_underprepared_0": {
+					"name": "",
+					"text": "Minggu Bebas AI berakhir. Layar laptop menyala biru lagi.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_underprepared_1"
+				},
+				"epilogue_underprepared_1": {
+					"name": "Lumen",
+					"text": "Aku kembali! Kamu pasti capek banget. Aku di sini.",
+					"next": "epilogue_underprepared_2"
+				},
+				"epilogue_underprepared_2": {
+					"name": "Dani",
+					"text": "Lumen... tolong kerjain tugas besok ya.",
+					"expr": "Sad",
+					"next": "epilogue_underprepared_3"
+				},
+				"epilogue_underprepared_3": {
+					"name": "Lumen",
+					"text": "Tentu! Kamu nggak perlu repot. Kamu hebat!",
+					"next": "epilogue_underprepared_4"
+				},
+				"epilogue_underprepared_4": {
+					"name": "",
+					"text": "Siklusnya mulai lagi.",
+					"next": "epilogue_underprepared_5"
+				},
+				"epilogue_underprepared_5": {
+					"name": "",
+					"text": "Tidak ada pesan baru dari Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "Sebuah pesan masuk dari Rakha: \"Besok gorengan lagi ya, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		}
+	},
+	"vignettes": {
+		"study_alone": [
+			{
+				"text": "Dani menatap kartu rumus lama-lama, lalu mulai mengerti satu per satu."
+			},
+			{
+				"text": "Rumus yang tadinya asing perlahan terasa masuk akal."
+			},
+			{
+				"if": "energy<=2",
+				"text": "Mata Dani berat. Kata-kata di kartu melayang-layang."
+			}
+		],
+		"study_rakha": [
+			{
+				"text": "Rakha menyobek kertas kecil untuk menandai halaman. Mereka tertawa tiap salah jawab."
+			},
+			{
+				"if": "trust>=50",
+				"text": "Belajar bareng Rakha terasa seperti hal paling wajar di dunia."
+			},
+			{
+				"if": "trust<40",
+				"text": "Rakha ceria, tapi Dani masih menjaga jarak setengah meter."
+			}
+		],
+		"practice": [
+			{
+				"text": "Soal demi soal. Salah, ulang, benar, lanjut."
+			},
+			{
+				"text": "Latihan soal tidak glamor, tapi jari Dani mulai hafal gerakannya."
+			}
+		],
+		"study_ai": [
+			{
+				"text": "Lumen mengerjakan semuanya dalam sekejap. Dani cuma menonton layar."
+			},
+			{
+				"text": "Jawaban muncul, tapi kepalanya tetap kosong."
+			}
+		],
+		"rest": [
+			{
+				"text": "Dani rebah sebentar. Napasnya melambat."
+			},
+			{
+				"text": "Segelas teh hangat dan lima menit tanpa rumus."
+			}
+		],
+		"cheat_sheet": [
+			{
+				"text": "Kertas kecil itu penuh rumus, tapi tangan Dani gemetar menuliskannya."
+			},
+			{
+				"text": "Contekan selesai. Rasanya tidak seperti kemenangan."
+			}
+		]
+	}
+}
