@@ -17,6 +17,13 @@ const DEFAULT_EXPRESSION := "Neutral"
 # Characters that use one sprite for every expression.
 const SINGLE_IMAGE_CHARACTERS := {
 	"Guru": "res://assets/Characters/Teacher/Teacher_Sprite1.png",
+	"Murid": "res://assets/Characters/NPC/NPC_Murid.png",
+}
+
+# Optional alternate sprite for a single-image character, picked with an expression name
+# (story: "Guru" + "expr": "Calm", or Art.character_texture("Guru", "Calm")).
+const SINGLE_IMAGE_VARIANTS := {
+	"Guru": {"Calm": "res://assets/Characters/Teacher/Teacher_Sprite2.png"},
 }
 
 const CHARACTER_COLORS := {
@@ -36,6 +43,9 @@ const BACKGROUND_LABELS := {
 	"kamar": "Kamar",
 	"kelas": "Kelas",
 	"perpus": "Perpustakaan",
+	"toilet": "Toilet",
+	"kantin": "Kantin",
+	"lorong": "Lorong",
 	"neutral": "",
 }
 
@@ -75,7 +85,10 @@ static func load_texture(path: String) -> Texture2D:
 
 static func character_texture(character: String, expression: String) -> Texture2D:
 	if SINGLE_IMAGE_CHARACTERS.has(character):
-		return load_texture(SINGLE_IMAGE_CHARACTERS[character])
+		var variants: Dictionary = SINGLE_IMAGE_VARIANTS.get(character, {})
+		if variants.has(expression):
+			return load_texture(str(variants[expression]))
+		return load_texture(str(SINGLE_IMAGE_CHARACTERS[character]))
 	var aliases: Dictionary = EXPRESSION_ALIAS.get(character, {})
 	var file_expression: String = aliases.get(expression, expression)
 	var texture := load_texture(CHARACTER_PATH % [character, character, file_expression])

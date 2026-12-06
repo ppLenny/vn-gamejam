@@ -5,7 +5,6 @@ extends Control
 const GAME_SCENE_PATH := "res://scenes/game.tscn"
 
 const ART_DIR := "res://assets/main_menu/"
-const MUSIC_PATH := "res://assets/audio/MAINTHEME.mp3"
 const DESIGN_SIZE := Vector2(1920.0, 1080.0)
 # Button rects measured from the supplied 1920x1080 layers.
 const START_RECT := Rect2(514.0, 476.0, 476.0, 166.0)
@@ -139,15 +138,7 @@ func _placeholder_box(label_text: String, rect: Rect2) -> Control:
 
 
 func _play_music() -> void:
-	var stream := load(MUSIC_PATH) as AudioStream
-	if stream == null:
-		return
-	if stream is AudioStreamMP3:
-		(stream as AudioStreamMP3).loop = true
-	var player := AudioStreamPlayer.new()
-	player.stream = stream
-	add_child(player)
-	player.play()
+	Music.play("menu")
 
 
 func _on_start_pressed() -> void:

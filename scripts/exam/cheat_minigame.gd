@@ -145,8 +145,9 @@ func _refresh_teacher_view() -> void:
 		TeacherState.LOOK:
 			label_text = Tr.t("Guru\n(menatap kelas)")
 	var view: Control
-	if Art.character_texture("Guru", "") != null:
-		view = Art.make_character_view("Guru", "", Vector2(260, 170))
+	var teacher_expression := "Calm" if _state == TeacherState.BACK else "" # eyes closed while facing the board
+	if Art.character_texture("Guru", teacher_expression) != null:
+		view = Art.make_character_view("Guru", teacher_expression, Vector2(260, 170))
 		view.modulate = [Color(0.7, 0.7, 0.75), Color(1.0, 0.85, 0.5), Color(1.0, 0.6, 0.6)][_state]
 	else:
 		view = Art.make_placeholder(label_text, Vector2(260, 170), Art.character_color("Guru"))

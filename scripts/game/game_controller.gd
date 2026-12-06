@@ -27,10 +27,13 @@ func _run_game() -> void:
 	GameState.resume_from_save = false
 
 	if GameState.day == GameState.DAY_SUNDAY:
+		Music.play("menu") # Day 0 keeps the bright menu theme: Lumen is still online
 		await _play("day0")
 		GameState.day = GameState.DAY_MONDAY
 		GameState.slot = 0
 		GameState.time_changed.emit()
+
+	Music.play("school") # the week without AI
 
 	while GameState.is_prep_day():
 		await _run_day()
@@ -77,15 +80,15 @@ func _run_slot(extra_session: bool) -> void:
 	if activity == GameState.Activity.STUDY_ALONE:
 		var game := FlashcardMatch.new()
 		game.mode = "study"
-		minigame_result = await _run_minigame(game)
+		minigame_result = await _run_minigame_with_music(game)
 	elif activity == GameState.Activity.PRACTICE:
 		var game := FlashcardMatch.new()
 		game.mode = "practice"
-		minigame_result = await _run_minigame(game)
+		minigame_result = await _run_minigame_with_music(game)
 	elif activity == GameState.Activity.STUDY_WITH_RAKHA:
-		minigame_result = await _run_minigame(MemorizingTogether.new())
+		minigame_result = await _run_minigame_with_music(MemorizingTogether.new())
 	elif activity == GameState.Activity.STUDY_WITH_AI:
-		minigame_result = await _run_minigame(CrossingRoad.new())
+		minigame_result = await _run_minigame_with_music(CrossingRoad.new())
 
 	var stars := int(minigame_result.get("stars", 2))
 	if not extra_session:
@@ -101,7 +104,7 @@ func _run_exam_day() -> void:
 	await _play("day5_morning")
 
 	var exam := ExamScreen.new()
-	var result: Dictionary = await _run_minigame(exam)
+	var result: Dictionary = await _run_minigame_with_music(exam)
 	GameState.exam_result = result
 	GameState.ending = GameState.determine_ending(result)
 	var key := GameState.ending_key()
@@ -142,6 +145,14 @@ func _run_minigame(screen: MinigameBase) -> Dictionary:
 	_add_screen(screen)
 	var result: Dictionary = await screen.finished
 	screen.queue_free()
+	return result
+
+
+# Minigames and the exam get the livelier track; story, planner and ending cards go back to the quiet one.
+func _run_minigame_with_music(screen: MinigameBase) -> Dictionary:
+	Music.play("play")
+	var result: Dictionary = await _run_minigame(screen)
+	Music.play("school")
 	return result
 
 

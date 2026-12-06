@@ -7,7 +7,6 @@ extends MinigameBase
 const ROUNDS := 5
 const ANSWER_COUNT := 4
 const NEXT_ROUND_DELAY := 0.9
-
 ## "study" = Belajar Sendiri (basic cards), "practice" = Latihan Soal (harder cards). Set before adding to the tree.
 var mode: String = "study"
 

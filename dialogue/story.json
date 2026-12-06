@@ -51,7 +51,8 @@
 				"day0_7": {
 					"name": "Lumen",
 					"text": "Tentu. Kamu nggak perlu repot. Aku selalu ada buat kamu.",
-					"next": "day0_8"
+					"next": "day0_8",
+					"expr": "Sprite2"
 				},
 				"day0_8": {
 					"name": "",
@@ -99,6 +100,14 @@
 					"show": {
 						"left": "Dani:Neutral"
 					},
+					"next": "day1_morning_0a"
+				},
+				"day1_morning_0a": {
+					"name": "Murid",
+					"text": "Eh, denger nggak? Katanya hari ini ada pengumuman penting soal ujian.",
+					"show": {
+						"right": "Murid"
+					},
 					"next": "day1_morning_1"
 				},
 				"day1_morning_1": {
@@ -107,7 +116,9 @@
 					"show": {
 						"center": "Guru"
 					},
-					"hide": [],
+					"hide": [
+						"right"
+					],
 					"next": "day1_morning_2"
 				},
 				"day1_morning_2": {
@@ -185,7 +196,8 @@
 				"d1_join": {
 					"name": "",
 					"text": "Setelah bel pulang berbunyi, Dani membuka halaman rencana belajar. Setiap hari ada tiga slot: Sepulang Sekolah, Sore, dan Malam. Pilih satu aktivitas untuk tiap slot.",
-					"next": "day1_morning_12"
+					"next": "day1_morning_12",
+					"bg": "lorong"
 				},
 				"day1_morning_12": {
 					"name": "",
@@ -415,7 +427,8 @@
 					"show": {
 						"right": "Lumen"
 					},
-					"next": "day3_night_4"
+					"next": "day3_night_4",
+					"expr": "Sprite2"
 				},
 				"day3_night_4": {
 					"name": "Dani",
@@ -476,7 +489,9 @@
 					"name": "Guru",
 					"text": "Ibu lihat kamu berusaha minggu ini. Nilai bukan satu-satunya bukti belajar. Percayalah pada prosesmu sendiri.",
 					"hide": [],
-					"next": "d4_q"
+					"next": "d4_q",
+					"bg": "lorong",
+					"expr": "Calm"
 				},
 				"d4_q": {
 					"name": "Dani",
@@ -518,7 +533,7 @@
 		},
 		"day4_after1": {
 			"start": "day4_after1_0",
-			"bg": "perpus",
+			"bg": "kantin",
 			"nodes": {
 				"day4_after1_0": {
 					"name": "",
@@ -663,9 +678,17 @@
 			}
 		},
 		"day5_morning": {
-			"start": "day5_morning_0",
-			"bg": "kelas",
+			"start": "day5_morning_pre",
+			"bg": "toilet",
 			"nodes": {
+				"day5_morning_pre": {
+					"name": "",
+					"text": "Sebelum masuk kelas, Dani mampir ke toilet dan membasuh wajahnya. Wajah di cermin terlihat pucat.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "day5_morning_0"
+				},
 				"day5_morning_0": {
 					"name": "",
 					"text": "Jumat pagi. Kelas hening. Lembar soal sudah di meja guru.",
@@ -673,7 +696,8 @@
 						"left": "Dani:Neutral",
 						"right": "Rakha:Neutral"
 					},
-					"next": "day5_morning_1"
+					"next": "day5_morning_1",
+					"bg": "kelas"
 				},
 				"day5_morning_1": {
 					"name": "Rakha",
@@ -746,7 +770,8 @@
 					"show": {
 						"right": "Rakha:Happy1"
 					},
-					"next": "ending_earned_failure_4"
+					"next": "ending_earned_failure_4",
+					"bg": "lorong"
 				},
 				"ending_earned_failure_4": {
 					"name": "Dani",
@@ -865,7 +890,8 @@
 				"ending_ready_alone_2": {
 					"name": "",
 					"text": "Di luar kelas, lorong sepi. Tidak ada yang menunggu.",
-					"next": "ending_ready_alone_3"
+					"next": "ending_ready_alone_3",
+					"bg": "lorong"
 				},
 				"ending_ready_alone_3": {
 					"name": "Dani",
