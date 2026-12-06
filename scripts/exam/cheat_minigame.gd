@@ -95,22 +95,20 @@ func _ready() -> void:
 	_enter_state(TeacherState.BACK)
 
 
-# Existing classroom art (assets/classroom/student1..5.png). Skipped silently if a file is missing.
+# Classmate sitting next to Dani (assets/classroom/student.png). Skipped silently if the file is missing.
 func _build_student_row() -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 8)
-	for i in range(1, 6):
-		var texture := Art.classroom_texture("student%d" % i)
-		if texture == null:
-			continue
-		var rect := TextureRect.new()
-		rect.texture = texture
-		rect.custom_minimum_size = Vector2(78, 58)
-		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(rect)
+	var texture := Art.classroom_texture("student")
+	if texture == null:
+		return row
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.custom_minimum_size = Vector2(96, 120)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(rect)
 	return row
 
 
@@ -145,8 +143,9 @@ func _refresh_teacher_view() -> void:
 		TeacherState.LOOK:
 			label_text = Tr.t("Guru\n(menatap kelas)")
 	var view: Control
-	if Art.character_texture("Guru", "") != null:
-		view = Art.make_character_view("Guru", "", Vector2(260, 170))
+	var teacher_expression := "Calm" if _state == TeacherState.BACK else "" # eyes closed while facing the board
+	if Art.character_texture("Guru", teacher_expression) != null:
+		view = Art.make_character_view("Guru", teacher_expression, Vector2(260, 170))
 		view.modulate = [Color(0.7, 0.7, 0.75), Color(1.0, 0.85, 0.5), Color(1.0, 0.6, 0.6)][_state]
 	else:
 		view = Art.make_placeholder(label_text, Vector2(260, 170), Art.character_color("Guru"))

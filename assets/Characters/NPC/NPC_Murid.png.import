@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqreiluc6s17b"
-path="res://.godot/imported/student1.png-ba12c6219677e31c7c412f7ede92c506.ctex"
+uid="uid://6a5guibdfhjg"
+path="res://.godot/imported/NPC_Murid.png-18edd635c4fe73d6c7a20a3c60ff626a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/classroom/student1.png"
-dest_files=["res://.godot/imported/student1.png-ba12c6219677e31c7c412f7ede92c506.ctex"]
+source_file="res://assets/Characters/NPC/NPC_Murid.png"
+dest_files=["res://.godot/imported/NPC_Murid.png-18edd635c4fe73d6c7a20a3c60ff626a.ctex"]
 
 [params]
 

@@ -44,6 +44,11 @@ func _build() -> void:
 	_lives_label = UITheme.make_label("", 22, "bad")
 	_time_label = UITheme.make_label("", 22, "accent")
 	_question_number_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# make_label() wraps text; in a row that squeezes Lives/Time to one character wide, so wrapping is off here.
+	for hud_label in [_question_number_label, _lives_label, _time_label]:
+		hud_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_lives_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top_row.add_child(_question_number_label)
 	top_row.add_child(_lives_label)
 	top_row.add_child(_time_label)
@@ -57,9 +62,11 @@ func _build() -> void:
 
 	var question_panel := UITheme.make_panel(14)
 	question_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	question_panel.custom_minimum_size = Vector2(0, 160)
 	column.add_child(question_panel)
 	var question_stack := Control.new()
 	question_stack.clip_contents = false
+	question_stack.custom_minimum_size = Vector2(0, 120) # without a size the stack (and the question text) collapses to nothing
 	question_panel.add_child(question_stack)
 	_build_question_labels(question_stack)
 

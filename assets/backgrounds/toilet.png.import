@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckko5rrliqcd8"
-path="res://.godot/imported/student4.png-7229c32d65983faeb1738f4d301f31a6.ctex"
+uid="uid://cmsbcb2n2qp31"
+path="res://.godot/imported/toilet.png-430009139afed505f9943f6c486f042c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/classroom/student4.png"
-dest_files=["res://.godot/imported/student4.png-7229c32d65983faeb1738f4d301f31a6.ctex"]
+source_file="res://assets/backgrounds/toilet.png"
+dest_files=["res://.godot/imported/toilet.png-430009139afed505f9943f6c486f042c.ctex"]
 
 [params]
 

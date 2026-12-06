@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0hoy54834mpk"
-path="res://.godot/imported/student3.png-5618dab9b6c7dff9f707027365faf578.ctex"
+uid="uid://burjnopxoq7ks"
+path="res://.godot/imported/lorong.png-48ecc189bf5b57be0578498f132b4a80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/classroom/student3.png"
-dest_files=["res://.godot/imported/student3.png-5618dab9b6c7dff9f707027365faf578.ctex"]
+source_file="res://assets/backgrounds/lorong.png"
+dest_files=["res://.godot/imported/lorong.png-48ecc189bf5b57be0578498f132b4a80.ctex"]
 
 [params]
 
