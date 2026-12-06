@@ -626,6 +626,10 @@ func _fx_notice(text: String) -> void:
 	banner.position.y = -80.0
 	var label := UITheme.make_label(text if text != "" else "Pemberitahuan", 22, "accent")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Single line: an autowrapping label in a shrink-to-fit banner gets squeezed to one letter per line.
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	banner.custom_minimum_size = Vector2(360, 0)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.add_child(label)
 	_fx_layer.add_child(banner)
 
