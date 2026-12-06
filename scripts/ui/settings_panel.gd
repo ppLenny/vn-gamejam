@@ -4,9 +4,12 @@ extends Control
 
 signal closed
 
+const PANEL_WIDTH := 560.0
+
 var _speed_value: Label
 var _delay_value: Label
 var _volume_value: Label
+var _fullscreen_button: Button
 
 
 func _init() -> void:
@@ -14,7 +17,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# This node is already in the tree, so the offsets must be reset too (set_anchors_preset alone would collapse it).
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var dim := ColorRect.new()
@@ -22,30 +26,33 @@ func _ready() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
+	# CenterContainer keeps the panel in the middle of the screen at any window size.
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(center)
+
 	var panel := UITheme.make_panel(16)
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.custom_minimum_size = Vector2(560, 0)
-	add_child(panel)
+	panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
+	center.add_child(panel)
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
+	column.add_theme_constant_override("separation", 12)
 	panel.add_child(column)
 
-	column.add_child(UITheme.make_label("Pengaturan", 32, "accent"))
+	var title := UITheme.make_label("Pengaturan", 32, "accent")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(title)
 
 	_speed_value = _add_slider_row(column, "Kecepatan teks", GameSettings.MIN_TEXT_SPEED, GameSettings.MAX_TEXT_SPEED, 5.0, GameSettings.text_speed, _on_speed_changed)
 	_delay_value = _add_slider_row(column, "Jeda auto-play (detik)", 0.5, 5.0, 0.1, GameSettings.auto_delay, _on_delay_changed)
 	_volume_value = _add_slider_row(column, "Volume", 0.0, 1.0, 0.05, GameSettings.master_volume, _on_volume_changed)
 
-	var fullscreen := CheckBox.new()
-	fullscreen.text = "Layar penuh"
-	fullscreen.button_pressed = GameSettings.fullscreen
-	fullscreen.add_theme_font_size_override("font_size", 20)
-	fullscreen.add_theme_color_override("font_color", UITheme.color("text"))
-	fullscreen.toggled.connect(_on_fullscreen_toggled)
-	column.add_child(fullscreen)
+	_fullscreen_button = UITheme.make_button("", Vector2(0, 46), 20)
+	_fullscreen_button.toggle_mode = true
+	_fullscreen_button.button_pressed = GameSettings.fullscreen
+	_fullscreen_button.toggled.connect(_on_fullscreen_toggled)
+	column.add_child(_fullscreen_button)
 
 	var close_button := UITheme.make_button("Tutup", Vector2(160, 48), 22)
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -56,22 +63,31 @@ func _ready() -> void:
 
 
 func _add_slider_row(parent: VBoxContainer, title: String, min_value: float, max_value: float, step: float, value: float, callback: Callable) -> Label:
+	var row := VBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	parent.add_child(row)
+
 	var header := HBoxContainer.new()
 	var name_label := UITheme.make_label(title, 20)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var value_label := UITheme.make_label("", 20, "accent")
+	value_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	header.add_child(name_label)
 	header.add_child(value_label)
-	parent.add_child(header)
+	row.add_child(header)
 
 	var slider := HSlider.new()
 	slider.min_value = min_value
 	slider.max_value = max_value
 	slider.step = step
 	slider.value = value
-	slider.custom_minimum_size = Vector2(0, 24)
+	slider.custom_minimum_size = Vector2(0, 26)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.focus_mode = Control.FOCUS_NONE
+	UITheme.style_slider(slider)
 	slider.value_changed.connect(callback)
-	parent.add_child(slider)
+	row.add_child(slider)
 	return value_label
 
 
@@ -79,6 +95,7 @@ func _refresh_labels() -> void:
 	_speed_value.text = "%d" % int(GameSettings.text_speed)
 	_delay_value.text = "%.1f" % GameSettings.auto_delay
 	_volume_value.text = "%d%%" % int(GameSettings.master_volume * 100.0)
+	_fullscreen_button.text = "Layar penuh: %s" % ("Aktif" if GameSettings.fullscreen else "Mati")
 
 
 func _on_speed_changed(value: float) -> void:
@@ -100,6 +117,7 @@ func _on_volume_changed(value: float) -> void:
 func _on_fullscreen_toggled(pressed: bool) -> void:
 	GameSettings.fullscreen = pressed
 	GameSettings.apply()
+	_refresh_labels()
 
 
 func _close() -> void:

@@ -32,6 +32,9 @@ const PAPER := {
 }
 
 
+## Menus drawn over the notebook artwork (main menu) force the paper look. -1 = follow GameState.
+static var paper_override: float = -1.0
+
 # Button styles are shared (they are never modified after creation) and rebuilt only when the paper amount changes.
 static var _button_styles: Dictionary = {}
 static var _button_styles_key: int = -1
@@ -57,6 +60,8 @@ static func _get_button_styles() -> Dictionary:
 
 
 static func paper() -> float:
+	if paper_override >= 0.0:
+		return paper_override
 	return GameState.get_paper_amount()
 
 
@@ -106,12 +111,14 @@ static func style_button(button: Button, font_size: int = 20) -> Button:
 	button.add_theme_stylebox_override("normal", styles["normal"])
 	button.add_theme_stylebox_override("hover", styles["hover"])
 	button.add_theme_stylebox_override("pressed", styles["pressed"])
+	button.add_theme_stylebox_override("hover_pressed", styles["pressed"])
 	button.add_theme_stylebox_override("disabled", styles["disabled"])
 	button.add_theme_stylebox_override("focus", styles["hover"])
 	button.add_theme_font_size_override("font_size", font_size)
 	button.add_theme_color_override("font_color", color("text"))
 	button.add_theme_color_override("font_hover_color", color("accent"))
 	button.add_theme_color_override("font_pressed_color", color("accent"))
+	button.add_theme_color_override("font_hover_pressed_color", color("accent"))
 	button.add_theme_color_override("font_disabled_color", color("muted"))
 	button.focus_mode = Control.FOCUS_NONE
 	return button
@@ -137,3 +144,41 @@ static func style_bar(bar: ProgressBar, fill_key: String = "accent") -> Progress
 	bar.add_theme_stylebox_override("fill", fill)
 	bar.show_percentage = false
 	return bar
+
+
+# Themed HSlider: thin track, filled part in the accent colour and a round knob (drawn in code, no artwork).
+static func style_slider(slider: HSlider) -> HSlider:
+	var track := StyleBoxFlat.new()
+	track.bg_color = color("panel").darkened(0.15)
+	track.set_corner_radius_all(4)
+	track.set_border_width_all(1)
+	track.border_color = color("border")
+	track.content_margin_top = 4.0
+	track.content_margin_bottom = 4.0
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = color("accent")
+	fill.set_corner_radius_all(4)
+	fill.content_margin_top = 4.0
+	fill.content_margin_bottom = 4.0
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
+	var knob := _make_knob(22, color("accent"), color("border"))
+	slider.add_theme_icon_override("grabber", knob)
+	slider.add_theme_icon_override("grabber_highlight", knob)
+	slider.add_theme_icon_override("grabber_disabled", knob)
+	return slider
+
+
+static func _make_knob(diameter: int, fill: Color, rim: Color) -> ImageTexture:
+	var image := Image.create_empty(diameter, diameter, false, Image.FORMAT_RGBA8)
+	var radius := diameter * 0.5
+	var center := Vector2(radius, radius) - Vector2(0.5, 0.5)
+	for y in diameter:
+		for x in diameter:
+			var distance := Vector2(float(x), float(y)).distance_to(center)
+			var edge := clampf(radius - distance, 0.0, 1.0)
+			var pixel := fill if distance <= radius - 3.0 else rim
+			pixel.a = edge
+			image.set_pixel(x, y, pixel)
+	return ImageTexture.create_from_image(image)
