@@ -1,0 +1,12 @@
+[gd_resource type="Theme" format=3 uid="uid://dxgg57kwx3wdi"]
+
+[ext_resource type="FontFile" uid="uid://ddm1x12gnu3fw" path="res://assets/uglyhandwriting.ttf" id="1_nwk0s"]
+
+[resource]
+default_font = ExtResource("1_nwk0s")
+default_font_size = 23
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 7
+Label/constants/paragraph_spacing = 0
