@@ -109,6 +109,8 @@ func _add_box_button(text: String, pos: Vector2, callback: Callable) -> Button:
 	button.size = SECONDARY_SIZE
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size", 34)
+	if UITheme.heading_font() != null:
+		button.add_theme_font_override("font", UITheme.heading_font())
 	button.add_theme_color_override("font_color", Color(0.15, 0.15, 0.15))
 	button.add_theme_color_override("font_hover_color", Color(0.0, 0.0, 0.0))
 	button.add_theme_color_override("font_pressed_color", Color(0.0, 0.0, 0.0))

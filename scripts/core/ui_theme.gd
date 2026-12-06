@@ -146,9 +146,24 @@ static func make_panel(radius: int = 12) -> PanelContainer:
 	return panel
 
 
+# Fonts: Indie Flower is the default (project theme); Pixelify Sans is used for
+# buttons and large headings.
+const HEADING_FONT_PATH := "res://fonts/PixelifySans-Regular.ttf"
+const HEADING_MIN_SIZE := 30
+static var _heading_font: Font = null
+
+
+static func heading_font() -> Font:
+	if _heading_font == null and ResourceLoader.exists(HEADING_FONT_PATH):
+		_heading_font = load(HEADING_FONT_PATH) as Font
+	return _heading_font
+
+
 static func style_label(label: Label, font_size: int = 20, key: String = "text") -> Label:
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color(key))
+	if font_size >= HEADING_MIN_SIZE and heading_font() != null:
+		label.add_theme_font_override("font", heading_font())
 	return label
 
 
@@ -168,6 +183,8 @@ static func style_button(button: Button, font_size: int = 20) -> Button:
 	button.add_theme_stylebox_override("disabled", styles["disabled"])
 	button.add_theme_stylebox_override("focus", styles["hover"])
 	button.add_theme_font_size_override("font_size", font_size)
+	if heading_font() != null:
+		button.add_theme_font_override("font", heading_font())
 	button.add_theme_color_override("font_color", color("text"))
 	button.add_theme_color_override("font_hover_color", color("accent"))
 	button.add_theme_color_override("font_pressed_color", color("accent"))

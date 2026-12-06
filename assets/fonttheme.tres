@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dxgg57kwx3wdi"]
 
-[ext_resource type="FontFile" uid="uid://ddm1x12gnu3fw" path="res://assets/uglyhandwriting.ttf" id="1_nwk0s"]
+[ext_resource type="FontFile" path="res://fonts/IndieFlower-Regular.ttf" id="1_nwk0s"]
 
 [resource]
 default_font = ExtResource("1_nwk0s")
