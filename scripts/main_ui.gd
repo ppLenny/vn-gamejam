@@ -2,6 +2,8 @@ extends CanvasLayer
 class_name DialogueMain
 
 var dialoguejson : JSON = preload("res://dialogue/PrototypeJson.json")
+var tween : Tween
+
 @export var stats : StatsDani
 @export var which_start_dialogue : String = "start" 
 
@@ -52,6 +54,10 @@ func playline() -> void:
 	TextDia.text = lines.get("text", "")
 	current_line = lines.get("next_id", "")
 	
+	tween = create_tween()
+	var duration : float = TextDia.get_total_character_count() / 70.0
+	tween.tween_property(TextDia, "visible_ratio", 1.0, duration).from(0.0)
+
 	check_conditions()
 
 func check_conditions():

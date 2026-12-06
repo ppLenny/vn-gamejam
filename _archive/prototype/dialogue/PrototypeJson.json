@@ -33,7 +33,8 @@
 		"remove_character2":"Rakha",
 		"remove_character1":"Dani",
 		"change_day":"Monday",
-		"event":"slotstaken",
+		"event":{"change_scene":""},
 		"add_stats":{"Trust":2}
+>>>>>>> 565453976c731fcbf6febeb6cd1708747ef69645
 	}
 }

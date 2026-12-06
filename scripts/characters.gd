@@ -22,7 +22,7 @@ func activate():
 	
 	tween = create_tween().set_parallel(true)
 	tween.tween_property(self,"modulate:a", 1, 0.2)
-	tween.tween_property(self,"scale", Vector2(1.0,1.0), 0.3)
+	tween.tween_property(self,"scale", Vector2(1.0,1.0), 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func deactivate():
 	tween = create_tween()

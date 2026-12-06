@@ -2,7 +2,14 @@ extends Control
 ## Main menu: Start Game, Continue (only if a save exists), Settings, Credits, Quit.
 ## Uses the supplied notebook-desk art; buttons without art are plain neutral boxes.
 
+<<<<<<< Updated upstream
 const GAME_SCENE_PATH := "res://scenes/game.tscn"
+=======
+# Scene yang dibuka saat tombol Play ditekan.
+# Sementara memakai scenes/control.tscn yang sudah ada di project.
+# Ganti ke scene gameplay/VN yang sebenarnya nanti.
+const GAME_SCENE_PATH := "res://scenes/main.tscn"
+>>>>>>> Stashed changes
 
 const ART_DIR := "res://assets/main_menu/"
 const MUSIC_PATH := "res://assets/audio/MAINTHEME.mp3"

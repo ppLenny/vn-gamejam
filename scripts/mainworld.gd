@@ -10,6 +10,8 @@ var days : Dictionary = {
 	"JUMAT":"start5"
 }
 
+var current_timeframe : String = "Morning"
+
 var choice_matter : Dictionary = {
 	"BelajarPerpus":false,
 	"BelajarContekRak":false,
@@ -17,6 +19,7 @@ var choice_matter : Dictionary = {
 }
 
 var brpkali_raka := 0
+
 var startslots := [0,0,0]
 
 var endings : Dictionary = {
@@ -27,6 +30,13 @@ var endings : Dictionary = {
 	"Fail":false
 }
 
-# Called when the node enters the scene tree for the first time.
 func play_event(which_event):
-	pass # Replace with function body.
+	var change_scene = which_event.has("change_scene")
+	var change_timeframe = which_event.has("change_timeframe")
+	var change_day = which_event.has("change_day")
+	var add_stats = which_event.has("add_stats")
+	
+	if change_scene:
+		$Scenes_to_Changes.change_scene(which_event.get("change_scene"))
+	if change_timeframe:
+		current_timeframe = which_event.get("change_timeframe")
