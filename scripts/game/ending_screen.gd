@@ -42,6 +42,11 @@ static func get_ending_data(ending: int) -> Dictionary:
 	}
 
 
+# Good endings get the blue art, every other ending gets the red one.
+static func is_good_ending(ending: int) -> bool:
+	return ending == GameState.Ending.EARNED_FAILURE or ending == GameState.Ending.EARNED_PASS
+
+
 ## When true, shows Replay / Main Menu instead of Continue.
 var final_mode: bool = false
 
@@ -59,6 +64,16 @@ func _build() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14)
 	panel.add_child(column)
+
+	var art := Art.ending_texture("good" if is_good_ending(GameState.ending) else "bad")
+	if art != null:
+		var art_rect := TextureRect.new()
+		art_rect.texture = art
+		art_rect.custom_minimum_size = Vector2(0, 300)
+		art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(art_rect)
 
 	var tag := UITheme.make_label(str(data["tag"]).to_upper(), 20, "muted")
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -12,6 +12,7 @@ extends RefCounted
 const CHARACTER_PATH := "res://assets/Characters/%s/%s_%s.png"
 const BACKGROUND_PATH := "res://assets/backgrounds/%s.png"
 const CLASSROOM_PATH := "res://assets/classroom/%s.png"
+const ENDING_PATH := "res://assets/endings/ending_%s.png"
 const DEFAULT_EXPRESSION := "Neutral"
 
 # Characters that use one sprite for every expression.
@@ -130,6 +131,11 @@ static func background_texture(background_id: String) -> Texture2D:
 
 static func classroom_texture(id: String) -> Texture2D:
 	return load_texture(CLASSROOM_PATH % id)
+
+
+# Ending artwork: "good" (blue) or "bad" (red).
+static func ending_texture(kind: String) -> Texture2D:
+	return load_texture(ENDING_PATH % kind)
 
 
 static func character_color(character: String) -> Color:

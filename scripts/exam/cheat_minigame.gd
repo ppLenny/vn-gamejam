@@ -95,20 +95,24 @@ func _ready() -> void:
 	_enter_state(TeacherState.BACK)
 
 
-# Classmate sitting next to Dani (assets/classroom/student.png). Skipped silently if the file is missing.
+# The cheat sheet being copied (assets/classroom/cheat_sheet.png) with the drawn
+# "Cheat Sheet" paper beside it (assets/classroom/cheat_sheet_label.png).
+# Each image is skipped silently if its file is missing.
 func _build_student_row() -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var texture := Art.classroom_texture("student")
-	if texture == null:
-		return row
-	var rect := TextureRect.new()
-	rect.texture = texture
-	rect.custom_minimum_size = Vector2(96, 120)
-	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(rect)
+	row.add_theme_constant_override("separation", 12)
+	for entry in [["cheat_sheet", Vector2(300, 145)], ["cheat_sheet_label", Vector2(145, 145)]]:
+		var texture := Art.classroom_texture(entry[0])
+		if texture == null:
+			continue
+		var rect := TextureRect.new()
+		rect.texture = texture
+		rect.custom_minimum_size = entry[1]
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(rect)
 	return row
 
 

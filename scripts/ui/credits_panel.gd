@@ -10,9 +10,9 @@ const CREDITS: Array[String] = [
 	"Game Jam project",
 	"",
 	"Game Design & Writing:  BnuuyKhay",
-	"Programming:  Flow & Piffers",
-	"Art: Fatalfais",
-	"Music & SFX:  Piffers",
+	"Programming:  Flow & Reslan",
+	"Art:  Ziyan & Fatalfais",
+	"Music & SFX:  Ziyan",
 	"",
 	"Terima kasih sudah bermain.",
 ]
