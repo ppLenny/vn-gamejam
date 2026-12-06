@@ -31,6 +31,12 @@
 	},
 	"end" : {
 		"remove_character2":"Rakha",
+<<<<<<< Updated upstream:_archive/prototype/dialogue/PrototypeJson.json
 		"remove_character1":"Dani"
+=======
+		"remove_character1":"Dani",
+		"event":{"change_scene":""},
+		"add_stats":{"Trust":2}
+>>>>>>> Stashed changes:dialogue/PrototypeJson.json
 	}
 }
