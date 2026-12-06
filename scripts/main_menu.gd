@@ -10,9 +10,11 @@ const DESIGN_SIZE := Vector2(1920.0, 1080.0)
 # Button rects measured from the supplied 1920x1080 layers.
 const START_RECT := Rect2(514.0, 476.0, 476.0, 166.0)
 const QUIT_RECT := Rect2(505.0, 678.0, 469.0, 176.0)
-const SECONDARY_ORIGIN := Vector2(505.0, 900.0)
-const SECONDARY_SIZE := Vector2(152.0, 68.0)
-const SECONDARY_GAP := 14.0
+# Continue / Settings / Credits row: centred on the Start/Quit buttons (their art is centred at x ~ 746), below Quit.
+const SECONDARY_CENTER_X := 746.0
+const SECONDARY_TOP := 892.0
+const SECONDARY_SIZE := Vector2(160.0, 64.0)
+const SECONDARY_GAP := 12.0
 
 var _continue_button: Button
 var _stage: Control
@@ -20,8 +22,10 @@ var _stage: Control
 
 func _ready() -> void:
 	GameState.reset()
+	# The menu sits on the notebook artwork, so its overlays (Settings, Credits) use the paper look.
+	UITheme.paper_override = 1.0
 	Art.preload_characters()
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	# Neutral letterbox colour behind the 1920x1080 design canvas.
 	var letterbox := ColorRect.new()
@@ -52,16 +56,21 @@ func _ready() -> void:
 	_add_art_button("menu_quit.png", QUIT_RECT, _on_quit_pressed)
 
 	# Continue / Settings / Credits have no art yet: plain neutral boxes under Quit, inside the notebook page.
-	var x := SECONDARY_ORIGIN.x
-	_continue_button = _add_box_button("Continue", Vector2(x, SECONDARY_ORIGIN.y), _on_continue_pressed)
+	var row_width := SECONDARY_SIZE.x * 3.0 + SECONDARY_GAP * 2.0
+	var x := SECONDARY_CENTER_X - row_width * 0.5
+	_continue_button = _add_box_button("Continue", Vector2(x, SECONDARY_TOP), _on_continue_pressed)
 	_continue_button.disabled = not GameState.has_save()
 	x += SECONDARY_SIZE.x + SECONDARY_GAP
-	_add_box_button("Settings", Vector2(x, SECONDARY_ORIGIN.y), _on_settings_pressed)
+	_add_box_button("Settings", Vector2(x, SECONDARY_TOP), _on_settings_pressed)
 	x += SECONDARY_SIZE.x + SECONDARY_GAP
-	_add_box_button("Credits", Vector2(x, SECONDARY_ORIGIN.y), _on_credits_pressed)
+	_add_box_button("Credits", Vector2(x, SECONDARY_TOP), _on_credits_pressed)
 
 	_play_music()
 	_fit_stage()
+
+
+func _exit_tree() -> void:
+	UITheme.paper_override = -1.0
 
 
 func _fit_stage() -> void:
@@ -100,7 +109,7 @@ func _add_box_button(text: String, pos: Vector2, callback: Callable) -> Button:
 	button.position = pos
 	button.size = SECONDARY_SIZE
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 38)
+	button.add_theme_font_size_override("font_size", 34)
 	button.add_theme_color_override("font_color", Color(0.15, 0.15, 0.15))
 	button.add_theme_color_override("font_hover_color", Color(0.0, 0.0, 0.0))
 	button.add_theme_color_override("font_pressed_color", Color(0.0, 0.0, 0.0))
@@ -142,13 +151,17 @@ func _play_music() -> void:
 
 
 func _on_start_pressed() -> void:
+	UITheme.paper_override = -1.0 # the game follows its own day-by-day paper amount
 	GameState.reset()
 	Transition.change_scene(GAME_SCENE_PATH)
 
 
 func _on_continue_pressed() -> void:
 	if GameState.load_game():
+		UITheme.paper_override = -1.0
 		Transition.change_scene(GAME_SCENE_PATH)
+	else:
+		_continue_button.disabled = true # unreadable save file: don't leave a button that does nothing
 
 
 func _on_settings_pressed() -> void:

@@ -185,9 +185,12 @@ static func make_background(background_id: String) -> Control:
 	root.add_child(fill)
 	var text: String = BACKGROUND_LABELS.get(background_id, background_id)
 	if text != "":
+		# Centred at the top so it never sits under the day label (top-left) or the button bar (top-right).
 		var label := Label.new()
 		label.text = "[ BG: %s ]" % text
-		label.position = Vector2(16, 12)
+		label.anchor_right = 1.0
+		label.offset_top = 16.0
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.add_theme_font_size_override("font_size", 16)
 		label.add_theme_color_override("font_color", Color(1, 1, 1, 0.55))
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE

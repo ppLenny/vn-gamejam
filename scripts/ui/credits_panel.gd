@@ -1,8 +1,10 @@
 class_name CreditsPanel
 extends Control
+## Credits overlay. Same frame as the Settings panel so every menu section looks the same.
 
 signal closed
 
+const PANEL_WIDTH := 560.0
 const CREDITS: Array[String] = [
 	"Unprompted",
 	"Game Jam project",
@@ -21,7 +23,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# This node is already in the tree, so the offsets must be reset too (set_anchors_preset alone would collapse it).
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var dim := ColorRect.new()
@@ -29,18 +32,23 @@ func _ready() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(center)
+
 	var panel := UITheme.make_panel(16)
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.custom_minimum_size = Vector2(560, 0)
-	add_child(panel)
+	panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
+	center.add_child(panel)
 
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
 
-	column.add_child(UITheme.make_label("Credits", 32, "accent"))
+	var title := UITheme.make_label("Credits", 32, "accent")
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(title)
+
 	for line in CREDITS:
 		var label := UITheme.make_label(line if line != "" else " ", 20)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
