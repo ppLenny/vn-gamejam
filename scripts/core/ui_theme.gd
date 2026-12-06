@@ -146,9 +146,9 @@ static func make_panel(radius: int = 12) -> PanelContainer:
 	return panel
 
 
-# Fonts: Indie Flower is the default (project theme); Pixelify Sans is used for
-# buttons and large headings.
-const HEADING_FONT_PATH := "res://fonts/PixelifySans-Regular.ttf"
+# Fonts: res://fonts/body_font.tres is the project default; heading_font.tres is used for
+# buttons and large headings. Both use uglyhandwriting with a DejaVu Sans fallback for math symbols.
+const HEADING_FONT_PATH := "res://fonts/heading_font.tres"
 const HEADING_MIN_SIZE := 30
 static var _heading_font: Font = null
 
