@@ -45,6 +45,10 @@ func _build() -> void:
 	_round_label = UITheme.make_label("", 22)
 	_round_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_mistake_label = UITheme.make_label("", 22, "bad")
+	# make_label() wraps text; in a row that squeezes the label to one letter per line, so wrapping is off here.
+	for status_label in [_round_label, _mistake_label]:
+		status_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_mistake_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	status_row.add_child(_round_label)
 	status_row.add_child(_mistake_label)
 	column.add_child(status_row)
