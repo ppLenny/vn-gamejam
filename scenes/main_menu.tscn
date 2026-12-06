@@ -2,13 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qrg50vynchhg" path="res://scripts/main_menu.gd" id="1_menu"]
 
-<<<<<<< Updated upstream
 [node name="MainMenu" type="Control"]
-=======
-[node name="MainMenu" type="CanvasLayer" unique_id=1379658811]
-
-[node name="Control" type="Control" parent="." unique_id=793676800]
->>>>>>> Stashed changes
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,39 +10,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
-<<<<<<< Updated upstream
-=======
-
-[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=280098094]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer" unique_id=44640077]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="TitleLabel" type="Label" parent="Control/CenterContainer/VBoxContainer" unique_id=1372096347]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "VN-Gamejam"
-horizontal_alignment = 1
-
-[node name="PlayButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1000013997]
-custom_minimum_size = Vector2(240, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Play"
-
-[node name="QuitButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=428027349]
-custom_minimum_size = Vector2(240, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Quit"
-
-[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/PlayButton" to="Control" method="_on_play_button_pressed"]
-[connection signal="pressed" from="Control/CenterContainer/VBoxContainer/QuitButton" to="Control" method="_on_quit_button_pressed"]
->>>>>>> Stashed changes

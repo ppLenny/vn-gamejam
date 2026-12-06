@@ -76,7 +76,7 @@ func _show_result(title: String, body: String, result: Dictionary, button_text: 
 	body_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(body_label)
 
-	var button := UITheme.make_button(button_text, Vector2(200, 50), 22)
+	var button := UITheme.make_button(Tr.t(button_text), Vector2(200, 50), 22)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(func() -> void: finished.emit(result))
 	column.add_child(button)

@@ -63,7 +63,7 @@ func _run_day() -> void:
 		await _run_slot(true)
 
 	var summary := GameState.sleep_and_start_next_day()
-	await _show_card("Malam berlalu", _format_sleep(summary))
+	await _show_card(Tr.t("Malam berlalu"), _format_sleep(summary))
 
 
 func _run_slot(extra_session: bool) -> void:
@@ -169,7 +169,7 @@ func _pick_vignette(activity: int) -> String:
 		if GameState.check_condition(str(data.get("if", ""))):
 			matching.append(str(data.get("text", "")))
 	if matching.is_empty():
-		return str(info["name"])
+		return Tr.t(str(info["name"]))
 	return matching[randi() % matching.size()]
 
 
@@ -195,9 +195,9 @@ func _format_delta(outcome: Dictionary) -> String:
 		var amount := int(delta.get(pair[0], 0))
 		if amount != 0:
 			parts.append("%s %+d" % [pair[1], amount])
-	var text := "   ".join(PackedStringArray(parts)) if not parts.is_empty() else "Tidak ada perubahan."
+	var text := "   ".join(PackedStringArray(parts)) if not parts.is_empty() else Tr.t("Tidak ada perubahan.")
 	if bool(outcome.get("penalized", false)):
-		text += "\n(Energi atau Mood rendah: hasil belajar separuh.)"
+		text += Tr.t("\n(Energi atau Mood rendah: hasil belajar separuh.)")
 	return text
 
 
@@ -205,11 +205,11 @@ func _format_sleep(summary: Dictionary) -> String:
 	var energy_change := int(summary["energy_change"])
 	var text := "Energy %+d" % energy_change
 	if bool(summary["begadang"]):
-		text += " (begadang)"
+		text += Tr.t(" (begadang)")
 	var lost := int(summary["borrowed_lost"])
 	if lost > 0:
-		text += "\nSkill pinjaman dari AI hilang: -%d" % lost
-	text += "\n\nHari berikutnya: %s" % GameState.get_day_name()
+		text += Tr.t("\nSkill pinjaman dari AI hilang: -%d") % lost
+	text += Tr.t("\n\nHari berikutnya: %s") % GameState.get_day_name()
 	return text
 
 

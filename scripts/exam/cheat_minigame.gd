@@ -61,8 +61,8 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 12)
 	panel.add_child(column)
 
-	column.add_child(UITheme.make_label("Contekan", 30, "accent"))
-	column.add_child(UITheme.make_label("Ketuk SALIN (atau Spasi) berulang kali. Berhenti saat Guru mau menoleh!", 18, "muted"))
+	column.add_child(UITheme.make_label(Tr.t("Contekan"), 30, "accent"))
+	column.add_child(UITheme.make_label(Tr.t("Ketuk SALIN (atau Spasi) berulang kali. Berhenti saat Guru mau menoleh!"), 18, "muted"))
 
 	column.add_child(_build_student_row())
 
@@ -76,19 +76,19 @@ func _ready() -> void:
 	_state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_state_label)
 
-	column.add_child(UITheme.make_label("Perhatian Guru", 18, "muted"))
+	column.add_child(UITheme.make_label(Tr.t("Perhatian Guru"), 18, "muted"))
 	_attention_bar = UITheme.style_bar(ProgressBar.new(), "bad")
 	_attention_bar.max_value = 100.0
 	_attention_bar.custom_minimum_size = Vector2(0, 22)
 	column.add_child(_attention_bar)
 
-	column.add_child(UITheme.make_label("Menyalin jawaban", 18, "muted"))
+	column.add_child(UITheme.make_label(Tr.t("Menyalin jawaban"), 18, "muted"))
 	_progress_bar = UITheme.style_bar(ProgressBar.new(), "good")
 	_progress_bar.max_value = float(TAPS_NEEDED)
 	_progress_bar.custom_minimum_size = Vector2(0, 22)
 	column.add_child(_progress_bar)
 
-	_copy_button = UITheme.make_button("SALIN", Vector2(0, 64), 28)
+	_copy_button = UITheme.make_button(Tr.t("SALIN"), Vector2(0, 64), 28)
 	_copy_button.pressed.connect(_tap)
 	column.add_child(_copy_button)
 
@@ -120,15 +120,15 @@ func _enter_state(new_state: int) -> void:
 	match _state:
 		TeacherState.BACK:
 			_state_duration = randf_range(BACK_TIME_MIN, BACK_TIME_MAX)
-			_state_label.text = "Guru menulis di papan. Aman, salin sekarang!"
+			_state_label.text = Tr.t("Guru menulis di papan. Aman, salin sekarang!")
 			_state_label.add_theme_color_override("font_color", UITheme.color("good"))
 		TeacherState.WARN:
 			_state_duration = WARN_TIME
-			_state_label.text = "! Guru mulai menoleh - BERHENTI !"
+			_state_label.text = Tr.t("! Guru mulai menoleh - BERHENTI !")
 			_state_label.add_theme_color_override("font_color", UITheme.color("accent"))
 		TeacherState.LOOK:
 			_state_duration = randf_range(LOOK_TIME_MIN, LOOK_TIME_MAX)
-			_state_label.text = "Guru mengawasi kelas. Jangan bergerak."
+			_state_label.text = Tr.t("Guru mengawasi kelas. Jangan bergerak.")
 			_state_label.add_theme_color_override("font_color", UITheme.color("bad"))
 	_refresh_teacher_view()
 
@@ -139,11 +139,11 @@ func _refresh_teacher_view() -> void:
 	var label_text := "Guru"
 	match _state:
 		TeacherState.BACK:
-			label_text = "Guru\n(menghadap papan)"
+			label_text = Tr.t("Guru\n(menghadap papan)")
 		TeacherState.WARN:
-			label_text = "Guru\n(mulai menoleh!)"
+			label_text = Tr.t("Guru\n(mulai menoleh!)")
 		TeacherState.LOOK:
-			label_text = "Guru\n(menatap kelas)"
+			label_text = Tr.t("Guru\n(menatap kelas)")
 	var view: Control
 	if Art.character_texture("Guru", "") != null:
 		view = Art.make_character_view("Guru", "", Vector2(260, 170))

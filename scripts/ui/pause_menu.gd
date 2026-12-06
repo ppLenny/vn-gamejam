@@ -10,6 +10,7 @@ signal main_menu_requested
 var _panel: PanelContainer
 var _save_button: Button
 var _save_note: Label
+var _can_save: bool = false
 
 
 func _init() -> void:
@@ -20,6 +21,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
+	GameSettings.language_changed.connect(_on_language_changed)
 
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.55)
@@ -28,6 +30,7 @@ func _ready() -> void:
 
 
 func open(can_save: bool) -> void:
+	_can_save = can_save
 	_rebuild_panel(can_save)
 	visible = true
 
@@ -57,39 +60,46 @@ func _rebuild_panel(can_save: bool) -> void:
 	column.add_theme_constant_override("separation", 12)
 	_panel.add_child(column)
 
-	var title := UITheme.make_label("Jeda", 34, "accent")
+	var title := UITheme.make_label(Tr.t("Jeda"), 34, "accent")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 
-	var resume := UITheme.make_button("Lanjutkan", Vector2(280, 50), 22)
+	var resume := UITheme.make_button(Tr.t("Lanjutkan"), Vector2(280, 50), 22)
 	resume.pressed.connect(func() -> void: resume_requested.emit())
 	column.add_child(resume)
 
-	_save_button = UITheme.make_button("Simpan", Vector2(280, 50), 22)
+	_save_button = UITheme.make_button(Tr.t("Simpan"), Vector2(280, 50), 22)
 	_save_button.disabled = not can_save
 	_save_button.pressed.connect(_on_save_pressed)
 	column.add_child(_save_button)
 
-	_save_note = UITheme.make_label("Simpan hanya bisa di hari persiapan." if not can_save else " ", 16, "muted")
+	_save_note = UITheme.make_label(Tr.t("Simpan hanya bisa di hari persiapan.") if not can_save else " ", 16, "muted")
 	_save_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_save_note)
 
-	var settings := UITheme.make_button("Pengaturan", Vector2(280, 50), 22)
+	var settings := UITheme.make_button(Tr.t("Pengaturan"), Vector2(280, 50), 22)
 	settings.pressed.connect(_on_settings_pressed)
 	column.add_child(settings)
 
-	var menu := UITheme.make_button("Menu Utama", Vector2(280, 50), 22)
+	var menu := UITheme.make_button(Tr.t("Menu Utama"), Vector2(280, 50), 22)
 	menu.pressed.connect(func() -> void: main_menu_requested.emit())
 	column.add_child(menu)
 
-	var quit := UITheme.make_button("Keluar Game", Vector2(280, 50), 22)
+	var quit := UITheme.make_button(Tr.t("Keluar Game"), Vector2(280, 50), 22)
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	column.add_child(quit)
 
 
+func _on_language_changed() -> void:
+	if not visible:
+		return
+	_rebuild_panel(_can_save)
+	move_child(_panel, 1) # keep it under an open Settings panel
+
+
 func _on_save_pressed() -> void:
 	save_requested.emit()
-	_save_note.text = "Tersimpan."
+	_save_note.text = Tr.t("Tersimpan.")
 
 
 func _on_settings_pressed() -> void:

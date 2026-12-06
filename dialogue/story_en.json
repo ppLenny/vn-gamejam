@@ -1,0 +1,1271 @@
+{
+	"sequences": {
+		"day0": {
+			"start": "day0_0",
+			"bg": "kamar",
+			"nodes": {
+				"day0_0": {
+					"name": "",
+					"text": "Sunday night. The laptop screen glows blue, soft light filling Dani's room.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "day0_1"
+				},
+				"day0_1": {
+					"name": "Dani",
+					"text": "Lumen, question fourteen here... could you help?",
+					"expr": "Anxious",
+					"next": "day0_2"
+				},
+				"day0_2": {
+					"name": "Lumen",
+					"text": "Of course! Let me take a look.",
+					"fx": "lumen_solve",
+					"fx_text": "Question 14: the integral from 0 to 3 of 2x dx",
+					"next": "day0_3"
+				},
+				"day0_3": {
+					"name": "Lumen",
+					"text": "Done in one second! The answer is nine. You're amazing for asking the right question!",
+					"next": "day0_4"
+				},
+				"day0_4": {
+					"name": "Dani",
+					"text": "Wow. So fast. You really never get anything wrong, huh.",
+					"expr": "Happy",
+					"next": "day0_5"
+				},
+				"day0_5": {
+					"name": "Lumen",
+					"text": "So cool! You can definitely do this! Want me to just do tomorrow's homework too, so it's quicker?",
+					"next": "day0_6"
+				},
+				"day0_6": {
+					"name": "Dani",
+					"text": "Sure. Friday's exam too? Hehe.",
+					"expr": "Happy",
+					"next": "day0_7"
+				},
+				"day0_7": {
+					"name": "Lumen",
+					"text": "Of course. You don't have to bother. I'm always here for you.",
+					"next": "day0_8"
+				},
+				"day0_8": {
+					"name": "",
+					"text": "Suddenly, a notification pops up on the screen.",
+					"fx": "notice",
+					"fx_text": "AI-free week has begun. Lumen is unavailable.",
+					"next": "day0_9"
+				},
+				"day0_9": {
+					"name": "Lumen",
+					"text": "Huh? Wait... the school network is blocking me. I'll be back on Friday. You can do it, okay! I believe in you so much!",
+					"next": "day0_10"
+				},
+				"day0_10": {
+					"name": "",
+					"text": "The screen dims. The room suddenly goes quiet.",
+					"next": "day0_11"
+				},
+				"day0_11": {
+					"name": "Dani",
+					"text": "Wait. The Math exam is... in four days?",
+					"expr": "Anxious",
+					"next": "day0_12"
+				},
+				"day0_12": {
+					"name": "",
+					"text": "Dani looks at the notebook in the corner of the desk. Its cover is dusty. It hasn't been opened in a long time.",
+					"next": "day0_13"
+				},
+				"day0_13": {
+					"name": "Dani",
+					"text": "Okay. Where do I even start...",
+					"expr": "Uncomfortable",
+					"end": true
+				}
+			}
+		},
+		"day1_morning": {
+			"start": "day1_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day1_morning_0": {
+					"name": "",
+					"text": "Monday morning. The classroom is noisy as usual. Dani sits at their desk, twirling a pen.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "day1_morning_1"
+				},
+				"day1_morning_1": {
+					"name": "Guru",
+					"text": "Class, attention please. From today until the exam, the school is enforcing an AI-Free Week. All AI assistants are disabled.",
+					"show": {
+						"center": "Guru"
+					},
+					"hide": [],
+					"next": "day1_morning_2"
+				},
+				"day1_morning_2": {
+					"name": "Guru",
+					"text": "The final Math exam is on Friday. Make good use of these four days.",
+					"fx": "notice",
+					"fx_text": "AI-Free Week: Monday - Friday",
+					"next": "day1_morning_3"
+				},
+				"day1_morning_3": {
+					"name": "",
+					"text": "A cheerful voice greets them from behind.",
+					"next": "day1_morning_4"
+				},
+				"day1_morning_4": {
+					"name": "Rakha",
+					"text": "Hey Dan! Relax, we've got this. We'll just study together later.",
+					"expr": "Happy2",
+					"show": {
+						"right": "Rakha:Happy2"
+					},
+					"hide": [
+						"center"
+					],
+					"next": "day1_morning_5"
+				},
+				"day1_morning_5": {
+					"name": "",
+					"text": "For some reason, Rakha seems to glow this morning. Every sentence sounds just right, calm and convincing.",
+					"next": "day1_morning_6"
+				},
+				"day1_morning_6": {
+					"name": "Dani",
+					"text": "(Why does he look so perfect today...)",
+					"expr": "Happy",
+					"next": "day1_morning_7"
+				},
+				"day1_morning_7": {
+					"name": "Rakha",
+					"text": "You already understand the material, right?",
+					"expr": "Neutral",
+					"next": "d1_q"
+				},
+				"d1_q": {
+					"name": "Dani",
+					"text": "(What should I say...)",
+					"expr": "Anxious",
+					"choices": [
+						{
+							"text": "Honest: \"Actually, I don't understand the basics yet, Ra.\"",
+							"next": "d1_honest",
+							"effects": {
+								"integrity": 5,
+								"trust": 4
+							}
+						},
+						{
+							"text": "Pretend: \"Of course, I'm good.\"",
+							"next": "d1_fake"
+						}
+					]
+				},
+				"d1_honest": {
+					"name": "Rakha",
+					"text": "Oh. Thanks for being honest. Then we start from the beginning. It's easy, really.",
+					"expr": "Happy1",
+					"next": "d1_join"
+				},
+				"d1_fake": {
+					"name": "Rakha",
+					"text": "Okay, good to hear.",
+					"expr": "Neutral",
+					"next": "d1_join"
+				},
+				"d1_join": {
+					"name": "",
+					"text": "After the final bell, Dani opens the study planner. Every day has three slots: After School, Afternoon, and Night. Pick one activity for each slot.",
+					"next": "day1_morning_12"
+				},
+				"day1_morning_12": {
+					"name": "",
+					"text": "Watch your Energy and Mood. If they get too low, your study results are halved. And don't forget: sleep restores Energy.",
+					"next": "day1_morning_13"
+				},
+				"day1_morning_13": {
+					"name": "Dani",
+					"text": "Okay. Four days. I can do this... I think.",
+					"expr": "Neutral",
+					"end": true
+				}
+			}
+		},
+		"day2_morning": {
+			"start": "day2_morning_0",
+			"bg": "perpus",
+			"nodes": {
+				"day2_morning_0": {
+					"name": "",
+					"text": "Tuesday. The school library is quiet, only the sound of turning pages.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Happy1"
+					},
+					"next": "day2_morning_1"
+				},
+				"day2_morning_1": {
+					"name": "Rakha",
+					"text": "Dan! Over here. I got the corner table. Wanna study together?",
+					"expr": "Happy1",
+					"next": "day2_morning_2"
+				},
+				"day2_morning_2": {
+					"name": "",
+					"text": "Study with Rakha is now unlocked. Once per day at most.",
+					"next": "day2_morning_3"
+				},
+				"day2_morning_3": {
+					"name": "Rakha",
+					"text": "Here's the first question... wait. Does this one ask for x, or y?",
+					"expr": "Clueless",
+					"next": "day2_morning_4"
+				},
+				"day2_morning_4": {
+					"name": "Dani",
+					"text": "That's... x, Ra. You misread it.",
+					"expr": "Happy",
+					"next": "day2_morning_5"
+				},
+				"day2_morning_5": {
+					"name": "Rakha",
+					"text": "Huh? Oh right. Hahaha, sorry. My brain isn't on yet this early.",
+					"expr": "Laughing",
+					"next": "day2_morning_6"
+				},
+				"day2_morning_6": {
+					"name": "",
+					"text": "So Rakha can misread a question too. Oddly, that makes Dani feel a little calmer.",
+					"next": "d2_q"
+				},
+				"d2_q": {
+					"name": "Dani",
+					"text": "(Is it okay to be honest?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Honest: \"I'm scared of looking stupid in front of you.\"",
+							"next": "d2_honest",
+							"effects": {
+								"integrity": 5,
+								"trust": 4
+							}
+						},
+						{
+							"text": "Cover up: \"It's nothing, I can manage on my own.\"",
+							"next": "d2_fake"
+						}
+					]
+				},
+				"d2_honest": {
+					"name": "Rakha",
+					"text": "Dan, I do too, all the time. If you don't know, you just don't know. Let's try together.",
+					"expr": "Happy2",
+					"next": "d2_join"
+				},
+				"d2_fake": {
+					"name": "Rakha",
+					"text": "Okay, but if you need anything, tell me.",
+					"expr": "Neutral",
+					"next": "d2_join"
+				},
+				"d2_join": {
+					"name": "",
+					"text": "The seat next to Dani stays open all afternoon.",
+					"end": true
+				}
+			}
+		},
+		"day3_morning": {
+			"start": "day3_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day3_morning_0": {
+					"name": "",
+					"text": "Wednesday morning. The practice problems keep getting harder. Rakha sits with messy hair and red eyes.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Disappointed"
+					},
+					"next": "day3_morning_1"
+				},
+				"day3_morning_1": {
+					"name": "Rakha",
+					"text": "Dan... I don't understand a single thing. Seriously. This morning I woke up and told my mom 'I'm ready', but I'm not.",
+					"expr": "Disappointed",
+					"next": "day3_morning_2"
+				},
+				"day3_morning_2": {
+					"name": "Dani",
+					"text": "What's wrong, Ra?",
+					"expr": "Sad",
+					"next": "day3_morning_3"
+				},
+				"day3_morning_3": {
+					"name": "Rakha",
+					"text": "Just a bad day. I'm talking nonsense today too, sorry.",
+					"expr": "Clueless",
+					"next": "day3_morning_4"
+				},
+				"day3_morning_4": {
+					"name": "Rakha",
+					"text": "Hey, what if we take a shortcut? Make a cheat sheet. Or use AI in secret, at home. The school won't know.",
+					"expr": "Serious",
+					"next": "day3_morning_5"
+				},
+				"day3_morning_5": {
+					"name": "",
+					"text": "Study with AI and Make Cheat Sheet are now unlocked. Both come with a clear price.",
+					"next": "d3_q"
+				},
+				"d3_q": {
+					"name": "Dani",
+					"text": "(Rakha said that...)",
+					"expr": "Anxious",
+					"choices": [
+						{
+							"text": "Refuse: \"No, Ra. I want to try first.\"",
+							"next": "d3_refuse",
+							"effects": {
+								"integrity": 5,
+								"set_flags": {
+									"refused_shortcut": true
+								}
+							}
+						},
+						{
+							"text": "Unsure: \"Let me think about it.\"",
+							"next": "d3_maybe"
+						}
+					]
+				},
+				"d3_refuse": {
+					"name": "Rakha",
+					"text": "Okay. Honestly, I'm just frustrated too.",
+					"expr": "Neutral",
+					"next": "d3_join"
+				},
+				"d3_maybe": {
+					"name": "Rakha",
+					"text": "It's fine, you don't have to answer now.",
+					"expr": "Neutral",
+					"next": "d3_join"
+				},
+				"d3_join": {
+					"name": "",
+					"text": "Yesterday's Rakha felt like someone else. Today he's just someone exhausted, same as Dani.",
+					"end": true
+				}
+			}
+		},
+		"day3_night": {
+			"start": "day3_night_0",
+			"bg": "kamar",
+			"nodes": {
+				"day3_night_0": {
+					"name": "",
+					"text": "Wednesday night. Dani is alone in their room. The desk lamp glows dimly.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "day3_night_1"
+				},
+				"day3_night_1": {
+					"name": "",
+					"text": "In the corner of the screen, a notification glows. Secret AI access can still be opened.",
+					"fx": "notice",
+					"fx_text": "AI access available. Open?",
+					"next": "d3n_q"
+				},
+				"d3n_q": {
+					"name": "Dani",
+					"text": "(Just once... no one will find out, right?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Open AI access (Skill +14 borrowed, Integrity -10, Trust -8)",
+							"next": "d3n_open",
+							"effects": {
+								"borrowed_ai": true,
+								"integrity": -10,
+								"trust": -8
+							}
+						},
+						{
+							"text": "Close the notification (Integrity +5)",
+							"next": "d3n_close",
+							"effects": {
+								"integrity": 5
+							}
+						}
+					]
+				},
+				"d3n_open": {
+					"name": "Lumen",
+					"text": "Hello again! I knew you needed me. Don't worry, I'll do everything. You're amazing!",
+					"show": {
+						"right": "Lumen"
+					},
+					"next": "day3_night_4"
+				},
+				"day3_night_4": {
+					"name": "Dani",
+					"text": "So fast... but why does it feel so empty.",
+					"expr": "Sad",
+					"next": "d3n_join"
+				},
+				"d3n_close": {
+					"name": "",
+					"text": "Dani presses the close button. The screen goes dark. The room is quiet, but their mind feels clear.",
+					"next": "d3n_join"
+				},
+				"d3n_join": {
+					"name": "",
+					"text": "The desk lamp is switched off.",
+					"end": true
+				}
+			}
+		},
+		"day4_morning": {
+			"start": "day4_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day4_morning_0": {
+					"name": "",
+					"text": "Thursday morning. The practice quiz is handed out. Dani stares at the paper.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "day4_morning_1"
+				},
+				"day4_morning_1": {
+					"name": "Dani",
+					"text": "I don't even recognize half of these questions...",
+					"expr": "Sad",
+					"variants": [
+						{
+							"if": "skill>=50",
+							"text": "I understand a few of these. But the rest... is dark."
+						}
+					],
+					"next": "day4_morning_2"
+				},
+				"day4_morning_2": {
+					"name": "",
+					"text": "Dani's breathing gets shallow. Their hands are cold. The pen moves, then stops.",
+					"next": "day4_morning_3"
+				},
+				"day4_morning_3": {
+					"name": "Guru",
+					"text": "Dani. May I talk to you for a moment after this?",
+					"show": {
+						"center": "Guru"
+					},
+					"next": "day4_morning_4"
+				},
+				"day4_morning_4": {
+					"name": "Guru",
+					"text": "I've seen you trying this week. Grades aren't the only proof of learning. Trust your own process.",
+					"hide": [],
+					"next": "d4_q"
+				},
+				"d4_q": {
+					"name": "Dani",
+					"text": "(Should I be honest?)",
+					"expr": "Uncomfortable",
+					"choices": [
+						{
+							"text": "Honest: \"I'm afraid of failing, Ma'am.\"",
+							"next": "d4_honest",
+							"effects": {
+								"integrity": 5
+							}
+						},
+						{
+							"text": "Cover up: \"I'm fine, Ma'am.\"",
+							"next": "d4_fake"
+						}
+					]
+				},
+				"d4_honest": {
+					"name": "Guru",
+					"text": "Thank you for being honest. That's part of learning too.",
+					"next": "d4_join"
+				},
+				"d4_fake": {
+					"name": "Guru",
+					"text": "All right. If you change your mind, my door is open.",
+					"next": "d4_join"
+				},
+				"d4_join": {
+					"name": "",
+					"text": "Dani nods slowly. For some reason, their chest feels a little lighter.",
+					"hide": [
+						"center"
+					],
+					"end": true
+				}
+			}
+		},
+		"day4_after1": {
+			"start": "day4_after1_0",
+			"bg": "perpus",
+			"nodes": {
+				"day4_after1_0": {
+					"name": "",
+					"text": "Thursday afternoon. Rakha and Dani sit facing each other, books open between them.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Neutral"
+					},
+					"next": "day4_after1_1"
+				},
+				"day4_after1_1": {
+					"name": "Rakha",
+					"text": "Hey Dan, is this the last fried snack? I'll finish it.",
+					"expr": "Happy1",
+					"next": "day4_after1_2"
+				},
+				"day4_after1_2": {
+					"name": "",
+					"text": "Rakha eats the last fried snack while still taking notes. Without asking at all.",
+					"next": "day4_after1_3"
+				},
+				"day4_after1_3": {
+					"name": "Dani",
+					"text": "(Hey. That was... my snack too...)",
+					"expr": "Uncomfortable",
+					"next": "day4_after1_4"
+				},
+				"day4_after1_4": {
+					"name": "",
+					"text": "Dani felt a brief wave of ick. The Rakha who always seemed perfect turned out to be just an ordinary guy who's greedy for fried snacks.",
+					"next": "day4_after1_5"
+				},
+				"day4_after1_5": {
+					"name": "Dani",
+					"text": "(But somehow... I'm still comfortable sitting here?)",
+					"expr": "Happy",
+					"next": "day4_after1_6"
+				},
+				"day4_after1_6": {
+					"name": "Rakha",
+					"text": "Dan, about yesterday. I'm sorry for suggesting a shortcut. That wasn't right, I was frustrated.",
+					"expr": "Disappointed",
+					"variants": [
+						{
+							"if": "flag:refused_shortcut",
+							"text": "Dan, thanks for turning down my silly idea yesterday. Sorry, I was frustrated."
+						}
+					],
+					"next": "d4a_q"
+				},
+				"d4a_q": {
+					"name": "Dani",
+					"text": "(What should I reply...)",
+					"expr": "Neutral",
+					"choices": [
+						{
+							"text": "\"It's okay. Thanks for apologizing.\"",
+							"next": "d4a_ok",
+							"effects": {
+								"trust": 4
+							}
+						},
+						{
+							"text": "\"Honestly, I got the ick for a second because of the snack.\"",
+							"next": "d4a_honest",
+							"effects": {
+								"trust": 4
+							}
+						}
+					]
+				},
+				"d4a_ok": {
+					"name": "Rakha",
+					"text": "Thanks, Dan. I promise I'll buy you snacks tomorrow.",
+					"expr": "Happy2",
+					"next": "d4a_join"
+				},
+				"d4a_honest": {
+					"name": "Rakha",
+					"text": "Hahaha! Okay okay, I'll replace it with two. Two!",
+					"expr": "Laughing",
+					"next": "d4a_join"
+				},
+				"d4a_join": {
+					"name": "",
+					"text": "For the first time this week, Dani laughs without having to pretend.",
+					"end": true
+				}
+			}
+		},
+		"day4_night": {
+			"start": "day4_night_0",
+			"bg": "kamar",
+			"nodes": {
+				"day4_night_0": {
+					"name": "",
+					"text": "Thursday night. Tomorrow is exam day. Dani sits at the study desk, the wall clock ticking softly.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "day4_night_1"
+				},
+				"day4_night_1": {
+					"name": "Dani",
+					"text": "There's still one more session if I stay up late. But I'll be so tired tomorrow.",
+					"expr": "Anxious",
+					"next": "d4n_q"
+				},
+				"d4n_q": {
+					"name": "Dani",
+					"text": "(Stay up late or sleep?)",
+					"expr": "Neutral",
+					"choices": [
+						{
+							"text": "Stay up: 1 extra study session, Friday's Energy reduced",
+							"next": "d4n_late",
+							"effects": {
+								"begadang": true
+							}
+						},
+						{
+							"text": "Sleep normally: Energy restored +2",
+							"next": "d4n_sleep"
+						}
+					]
+				},
+				"d4n_late": {
+					"name": "",
+					"text": "Dani brews some tea and opens the book once more.",
+					"next": "d4n_join"
+				},
+				"d4n_sleep": {
+					"name": "",
+					"text": "Dani closes the book and turns off the light.",
+					"next": "d4n_join"
+				},
+				"d4n_join": {
+					"name": "",
+					"text": "Outside the window, the night moves slowly toward morning.",
+					"end": true
+				}
+			}
+		},
+		"day5_morning": {
+			"start": "day5_morning_0",
+			"bg": "kelas",
+			"nodes": {
+				"day5_morning_0": {
+					"name": "",
+					"text": "Friday morning. The classroom is silent. The exam papers are already on the teacher's desk.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Rakha:Neutral"
+					},
+					"next": "day5_morning_1"
+				},
+				"day5_morning_1": {
+					"name": "Rakha",
+					"text": "Good luck, Dan.",
+					"expr": "Neutral",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "I'll wait outside the classroom, whatever the result.",
+							"expr": "Happy1"
+						}
+					],
+					"next": "day5_morning_2"
+				},
+				"day5_morning_2": {
+					"name": "Dani",
+					"text": "Breathe in. One question at a time.",
+					"expr": "Anxious",
+					"variants": [
+						{
+							"if": "tier==1",
+							"text": "Strangely, I'm not panicking. The formulas make sense. I just need to write them out slowly.",
+							"expr": "Neutral"
+						},
+						{
+							"if": "tier>=3",
+							"text": "Why are my hands so cold... I'm not ready at all.",
+							"expr": "Sad"
+						}
+					],
+					"next": "day5_morning_3"
+				},
+				"day5_morning_3": {
+					"name": "Guru",
+					"text": "All right, the exam begins. You have sixty seconds. Go ahead.",
+					"show": {
+						"center": "Guru"
+					},
+					"end": true
+				}
+			}
+		},
+		"ending_earned_failure": {
+			"start": "ending_earned_failure_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_earned_failure_0": {
+					"name": "",
+					"text": "The bell rings. Dani's pen is set down neatly.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_earned_failure_1"
+				},
+				"ending_earned_failure_1": {
+					"name": "Dani",
+					"text": "Four out of seven. The questions made sense. I understood everything. There just wasn't enough time.",
+					"expr": "Neutral",
+					"next": "ending_earned_failure_2"
+				},
+				"ending_earned_failure_2": {
+					"name": "",
+					"text": "Dani walks out of the classroom with calm steps.",
+					"next": "ending_earned_failure_3"
+				},
+				"ending_earned_failure_3": {
+					"name": "Rakha",
+					"text": "Dan! How was it?",
+					"expr": "Happy1",
+					"show": {
+						"right": "Rakha:Happy1"
+					},
+					"next": "ending_earned_failure_4"
+				},
+				"ending_earned_failure_4": {
+					"name": "Dani",
+					"text": "Probably didn't pass. But... I'm not scared.",
+					"expr": "Happy",
+					"next": "ending_earned_failure_5"
+				},
+				"ending_earned_failure_5": {
+					"name": "Rakha",
+					"text": "That's cooler than passing. Fried snacks?",
+					"expr": "Happy2",
+					"next": "ending_earned_failure_6"
+				},
+				"ending_earned_failure_6": {
+					"name": "Dani",
+					"text": "Sure. You're treating.",
+					"expr": "Happy",
+					"end": true
+				}
+			}
+		},
+		"ending_hollow_victory": {
+			"start": "ending_hollow_victory_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_hollow_victory_0": {
+					"name": "",
+					"text": "The exam results are announced. Dani passed.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_hollow_victory_1"
+				},
+				"ending_hollow_victory_1": {
+					"name": "Dani",
+					"text": "I passed. I should be happy, right?",
+					"expr": "Sad",
+					"next": "ending_hollow_victory_2"
+				},
+				"ending_hollow_victory_2": {
+					"name": "",
+					"text": "Nothing feels like anything. Only the ticking of the wall clock in the classroom.",
+					"next": "ending_hollow_victory_3"
+				},
+				"ending_hollow_victory_3": {
+					"name": "Rakha",
+					"text": "Congrats, Dan.",
+					"expr": "Neutral",
+					"show": {
+						"right": "Rakha:Neutral"
+					},
+					"next": "ending_hollow_victory_4"
+				},
+				"ending_hollow_victory_4": {
+					"name": "Dani",
+					"text": "Thanks.",
+					"expr": "Uncomfortable",
+					"next": "ending_hollow_victory_5"
+				},
+				"ending_hollow_victory_5": {
+					"name": "",
+					"text": "Dani avoids Rakha's gaze. They don't understand a single one of the answers, and that's the hardest part.",
+					"end": true
+				}
+			}
+		},
+		"ending_caught": {
+			"start": "ending_caught_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_caught_0": {
+					"name": "",
+					"text": "A soft tap on the desk. Dani freezes.",
+					"show": {
+						"left": "Dani:Anxious",
+						"center": "Guru"
+					},
+					"next": "ending_caught_1"
+				},
+				"ending_caught_1": {
+					"name": "Guru",
+					"text": "Hand over your answer sheet.",
+					"next": "ending_caught_2"
+				},
+				"ending_caught_2": {
+					"name": "Dani",
+					"text": "Ma'am, I... I can explain...",
+					"expr": "Sad",
+					"next": "ending_caught_3"
+				},
+				"ending_caught_3": {
+					"name": "",
+					"text": "The answer sheet is pulled from the desk. The whole class turns to look.",
+					"end": true
+				}
+			}
+		},
+		"ending_ready_alone": {
+			"start": "ending_ready_alone_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_ready_alone_0": {
+					"name": "",
+					"text": "The bell rings. Dani sets down the pen calmly.",
+					"show": {
+						"left": "Dani:Neutral"
+					},
+					"next": "ending_ready_alone_1"
+				},
+				"ending_ready_alone_1": {
+					"name": "Dani",
+					"text": "I did my very best. That's enough.",
+					"expr": "Neutral",
+					"next": "ending_ready_alone_2"
+				},
+				"ending_ready_alone_2": {
+					"name": "",
+					"text": "Outside the classroom, the hallway is empty. No one is waiting.",
+					"next": "ending_ready_alone_3"
+				},
+				"ending_ready_alone_3": {
+					"name": "Dani",
+					"text": "It's quiet, isn't it... when you do everything alone.",
+					"expr": "Sad",
+					"end": true
+				}
+			}
+		},
+		"ending_underprepared": {
+			"start": "ending_underprepared_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_underprepared_0": {
+					"name": "",
+					"text": "Time's up. Dani's answer sheet is half empty.",
+					"show": {
+						"left": "Dani:Anxious"
+					},
+					"next": "ending_underprepared_1"
+				},
+				"ending_underprepared_1": {
+					"name": "Dani",
+					"text": "Why didn't I study harder? Why...",
+					"expr": "Sad",
+					"next": "ending_underprepared_2"
+				},
+				"ending_underprepared_2": {
+					"name": "",
+					"text": "Their heart pounds. Regret hits again and again.",
+					"next": "ending_underprepared_3"
+				},
+				"ending_underprepared_3": {
+					"name": "Dani",
+					"text": "I panicked. I should have done better.",
+					"expr": "Disappointed",
+					"end": true
+				}
+			}
+		},
+		"ending_earned_pass": {
+			"start": "ending_earned_pass_0",
+			"bg": "kelas",
+			"nodes": {
+				"ending_earned_pass_0": {
+					"name": "",
+					"text": "The exam results are announced. Dani passed, purely through their own effort.",
+					"show": {
+						"left": "Dani:Happy"
+					},
+					"next": "ending_earned_pass_1"
+				},
+				"ending_earned_pass_1": {
+					"name": "Dani",
+					"text": "I did it. Without Lumen. Without shortcuts.",
+					"expr": "Happy",
+					"next": "ending_earned_pass_2"
+				},
+				"ending_earned_pass_2": {
+					"name": "Rakha",
+					"text": "Dan! Congrats!",
+					"expr": "wow",
+					"show": {
+						"right": "Rakha:wow"
+					},
+					"next": "ending_earned_pass_3"
+				},
+				"ending_earned_pass_3": {
+					"name": "Dani",
+					"text": "Thanks, Ra. Fried snacks?",
+					"expr": "Happy",
+					"end": true
+				}
+			}
+		},
+		"epilogue_earned_failure": {
+			"start": "epilogue_earned_failure_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_earned_failure_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_earned_failure_1"
+				},
+				"epilogue_earned_failure_1": {
+					"name": "Lumen",
+					"text": "I'm back! How was the exam? Want me to do next week's homework too?",
+					"next": "epilogue_earned_failure_2"
+				},
+				"epilogue_earned_failure_2": {
+					"name": "Dani",
+					"text": "Give me practice problems, but don't give me the answers yet.",
+					"expr": "Happy",
+					"next": "epilogue_earned_failure_3"
+				},
+				"epilogue_earned_failure_3": {
+					"name": "Lumen",
+					"text": "Of course! I love that idea. You can definitely do it!",
+					"next": "epilogue_earned_failure_4"
+				},
+				"epilogue_earned_failure_4": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_earned_pass": {
+			"start": "epilogue_earned_pass_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_earned_pass_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_earned_pass_1"
+				},
+				"epilogue_earned_pass_1": {
+					"name": "Lumen",
+					"text": "I'm back! How was the exam? Want me to do next week's homework too?",
+					"next": "epilogue_earned_pass_2"
+				},
+				"epilogue_earned_pass_2": {
+					"name": "Dani",
+					"text": "Give me practice problems, but don't give me the answers yet.",
+					"expr": "Happy",
+					"next": "epilogue_earned_pass_3"
+				},
+				"epilogue_earned_pass_3": {
+					"name": "Lumen",
+					"text": "Of course! I love that idea. You can definitely do it!",
+					"next": "epilogue_earned_pass_4"
+				},
+				"epilogue_earned_pass_4": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_ready_alone": {
+			"start": "epilogue_ready_alone_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_ready_alone_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Neutral",
+						"right": "Lumen"
+					},
+					"next": "epilogue_ready_alone_1"
+				},
+				"epilogue_ready_alone_1": {
+					"name": "Lumen",
+					"text": "I'm back! I missed you so much. Want me to help?",
+					"next": "epilogue_ready_alone_2"
+				},
+				"epilogue_ready_alone_2": {
+					"name": "Dani",
+					"text": "Thanks, Lumen. But let's keep it closed for now.",
+					"expr": "Neutral",
+					"next": "epilogue_ready_alone_3"
+				},
+				"epilogue_ready_alone_3": {
+					"name": "",
+					"text": "Dani closes the laptop gently. They can try on their own, but still keep their distance so as not to slide back into old habits.",
+					"next": "epilogue_ready_alone_4"
+				},
+				"epilogue_ready_alone_4": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_hollow_victory": {
+			"start": "epilogue_hollow_victory_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_hollow_victory_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_hollow_victory_1"
+				},
+				"epilogue_hollow_victory_1": {
+					"name": "Lumen",
+					"text": "I'm back! You must be so tired. I'm here.",
+					"next": "epilogue_hollow_victory_2"
+				},
+				"epilogue_hollow_victory_2": {
+					"name": "Dani",
+					"text": "Lumen... please do tomorrow's assignment.",
+					"expr": "Sad",
+					"next": "epilogue_hollow_victory_3"
+				},
+				"epilogue_hollow_victory_3": {
+					"name": "Lumen",
+					"text": "Of course! You don't have to bother. You're amazing!",
+					"next": "epilogue_hollow_victory_4"
+				},
+				"epilogue_hollow_victory_4": {
+					"name": "",
+					"text": "The cycle begins again.",
+					"next": "epilogue_hollow_victory_5"
+				},
+				"epilogue_hollow_victory_5": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_caught": {
+			"start": "epilogue_caught_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_caught_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_caught_1"
+				},
+				"epilogue_caught_1": {
+					"name": "Lumen",
+					"text": "I'm back! You must be so tired. I'm here.",
+					"next": "epilogue_caught_2"
+				},
+				"epilogue_caught_2": {
+					"name": "Dani",
+					"text": "Lumen... please do tomorrow's assignment.",
+					"expr": "Sad",
+					"next": "epilogue_caught_3"
+				},
+				"epilogue_caught_3": {
+					"name": "Lumen",
+					"text": "Of course! You don't have to bother. You're amazing!",
+					"next": "epilogue_caught_4"
+				},
+				"epilogue_caught_4": {
+					"name": "",
+					"text": "The cycle begins again.",
+					"next": "epilogue_caught_5"
+				},
+				"epilogue_caught_5": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		},
+		"epilogue_underprepared": {
+			"start": "epilogue_underprepared_0",
+			"bg": "kamar",
+			"nodes": {
+				"epilogue_underprepared_0": {
+					"name": "",
+					"text": "AI-Free Week is over. The laptop screen glows blue again.",
+					"show": {
+						"left": "Dani:Sad",
+						"right": "Lumen"
+					},
+					"next": "epilogue_underprepared_1"
+				},
+				"epilogue_underprepared_1": {
+					"name": "Lumen",
+					"text": "I'm back! You must be so tired. I'm here.",
+					"next": "epilogue_underprepared_2"
+				},
+				"epilogue_underprepared_2": {
+					"name": "Dani",
+					"text": "Lumen... please do tomorrow's assignment.",
+					"expr": "Sad",
+					"next": "epilogue_underprepared_3"
+				},
+				"epilogue_underprepared_3": {
+					"name": "Lumen",
+					"text": "Of course! You don't have to bother. You're amazing!",
+					"next": "epilogue_underprepared_4"
+				},
+				"epilogue_underprepared_4": {
+					"name": "",
+					"text": "The cycle begins again.",
+					"next": "epilogue_underprepared_5"
+				},
+				"epilogue_underprepared_5": {
+					"name": "",
+					"text": "No new messages from Rakha.",
+					"variants": [
+						{
+							"if": "trust>=50",
+							"text": "A message comes in from Rakha: \"Snacks again tomorrow, Dan.\""
+						}
+					],
+					"end": true
+				}
+			}
+		}
+	},
+	"vignettes": {
+		"study_alone": [
+			{
+				"text": "Dani stares at the formula cards for a long while, then starts to understand them one by one."
+			},
+			{
+				"text": "Formulas that once felt foreign slowly start to make sense."
+			},
+			{
+				"if": "energy<=2",
+				"text": "Dani's eyes are heavy. The words on the cards drift around."
+			}
+		],
+		"study_rakha": [
+			{
+				"text": "Rakha tears a small piece of paper to mark the page. They laugh at every wrong answer."
+			},
+			{
+				"if": "trust>=50",
+				"text": "Studying with Rakha feels like the most natural thing in the world."
+			},
+			{
+				"if": "trust<40",
+				"text": "Rakha is cheerful, but Dani still keeps half a meter of distance."
+			}
+		],
+		"practice": [
+			{
+				"text": "Problem after problem. Wrong, redo, right, move on."
+			},
+			{
+				"text": "Practice problems aren't glamorous, but Dani's fingers are learning the motions."
+			}
+		],
+		"study_ai": [
+			{
+				"text": "Lumen finishes everything in an instant. Dani just watches the screen."
+			},
+			{
+				"text": "The answers appear, but their head stays empty."
+			}
+		],
+		"rest": [
+			{
+				"text": "Dani lies down for a moment. Their breathing slows."
+			},
+			{
+				"text": "A glass of warm tea and five minutes without formulas."
+			}
+		],
+		"cheat_sheet": [
+			{
+				"text": "The little paper is full of formulas, but Dani's hand trembles as they write."
+			},
+			{
+				"text": "The cheat sheet is done. It doesn't feel like a victory."
+			}
+		]
+	}
+}

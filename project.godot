@@ -33,7 +33,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [gui]
 
-theme/custom_font="res://fonts/uglyhandwriting.ttf"
+theme/custom_font="res://assets/uglyhandwriting.ttf"
 
 [physics]
 

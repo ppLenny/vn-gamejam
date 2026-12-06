@@ -50,11 +50,11 @@ func _ready() -> void:
 	column.add_child(title)
 
 	for line in CREDITS:
-		var label := UITheme.make_label(line if line != "" else " ", 20)
+		var label := UITheme.make_label(Tr.t(line) if line != "" else " ", 20)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(label)
 
-	var close_button := UITheme.make_button("Tutup", Vector2(160, 48), 22)
+	var close_button := UITheme.make_button(Tr.t("Tutup"), Vector2(160, 48), 22)
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close_button.pressed.connect(_close)
 	column.add_child(close_button)

@@ -36,7 +36,7 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 12)
 	_content.add_child(column)
 
-	column.add_child(_make_header("Ujian Matematika", "Jawab benar minimal 5 dari 7 soal sebelum nyawa atau waktu habis."))
+	column.add_child(_make_header(Tr.t("Ujian Matematika"), Tr.t("Jawab benar minimal 5 dari 7 soal sebelum nyawa atau waktu habis.")))
 
 	var top_row := HBoxContainer.new()
 	top_row.add_theme_constant_override("separation", 24)
@@ -148,12 +148,12 @@ func _show_intro() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	panel.add_child(column)
-	column.add_child(UITheme.make_label("Ujian Matematika", 32, "accent"))
-	var rules := "7 soal pilihan ganda\n%d kesempatan salah\nWaktu total 60 detik" % session.lives
+	column.add_child(UITheme.make_label(Tr.t("Ujian Matematika"), 32, "accent"))
+	var rules := Tr.t("7 soal pilihan ganda\n%d kesempatan salah\nWaktu total 60 detik") % session.lives
 	if session.cheat_uses > 0:
-		rules += "\nKamu membawa %d contekan." % session.cheat_uses
+		rules += Tr.t("\nKamu membawa %d contekan.") % session.cheat_uses
 	column.add_child(UITheme.make_label(rules, 22))
-	var start_button := UITheme.make_button("Mulai", Vector2(200, 50), 22)
+	var start_button := UITheme.make_button(Tr.t("Mulai"), Vector2(200, 50), 22)
 	start_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start_button.pressed.connect(_start_exam)
 	column.add_child(start_button)
@@ -174,7 +174,7 @@ func _process(delta: float) -> void:
 
 	var missed_deadline := session.tick(delta)
 	if missed_deadline:
-		_feedback("Waktu soal habis!", false)
+		_feedback(Tr.t("Waktu soal habis!"), false)
 		if not _check_end():
 			_show_question()
 
@@ -203,26 +203,26 @@ func _update_hud() -> void:
 		return
 	_hud_signature = signature
 
-	_question_number_label.text = "Soal %d / %d" % [mini(session.index + 1, ExamSession.QUESTION_COUNT), ExamSession.QUESTION_COUNT]
-	_lives_label.text = "Nyawa: " + "●".repeat(session.lives_left()) + "○".repeat(session.lives - session.lives_left())
-	_time_label.text = "Waktu: %d" % ceili(session.time_left)
+	_question_number_label.text = Tr.t("Soal %d / %d") % [mini(session.index + 1, ExamSession.QUESTION_COUNT), ExamSession.QUESTION_COUNT]
+	_lives_label.text = Tr.t("Nyawa: ") + "●".repeat(session.lives_left()) + "○".repeat(session.lives - session.lives_left())
+	_time_label.text = Tr.t("Waktu: %d") % ceili(session.time_left)
 
 	if is_ready:
-		_work_label.text = "Siap dijawab"
+		_work_label.text = Tr.t("Siap dijawab")
 	elif session.tier == 1:
-		_work_label.text = "Dani menulis langkah dengan teliti..."
+		_work_label.text = Tr.t("Dani menulis langkah dengan teliti...")
 	elif session.is_garbled():
-		_work_label.text = "Dani menatap soal yang asing..."
+		_work_label.text = Tr.t("Dani menatap soal yang asing...")
 	else:
-		_work_label.text = "Dani mengerjakan..."
+		_work_label.text = Tr.t("Dani mengerjakan...")
 	if session.has_question_deadline() and not is_ready:
-		_work_label.text += "  (%d dtk)" % deadline_left
+		_work_label.text += Tr.t("  (%d dtk)") % deadline_left
 
 	for button in _option_buttons:
 		button.disabled = not is_ready
 
 	_cheat_button.visible = GameState.cheat_sheets_made > 0
-	_cheat_button.text = "Pakai contekan (%d)" % session.cheat_uses
+	_cheat_button.text = Tr.t("Pakai contekan (%d)") % session.cheat_uses
 	_cheat_button.disabled = not session.can_cheat()
 
 
@@ -251,10 +251,10 @@ func _on_option_pressed(index: int) -> void:
 	if not _running or _cheating or _done:
 		return
 	if not session.work_ready():
-		_feedback("Dani masih mengerjakan...", false)
+		_feedback(Tr.t("Dani masih mengerjakan..."), false)
 		return
 	var was_correct := session.answer(index)
-	_feedback("Benar." if was_correct else "Salah.", was_correct)
+	_feedback(Tr.t("Benar.") if was_correct else Tr.t("Salah."), was_correct)
 	if not _check_end():
 		_show_question()
 	_update_hud()
@@ -288,7 +288,7 @@ func _on_cheat_pressed() -> void:
 		session.apply_caught()
 	elif success:
 		session.apply_cheat_success()
-		_feedback("Berhasil menyalin jawaban...", true)
+		_feedback(Tr.t("Berhasil menyalin jawaban..."), true)
 	if not _check_end():
 		_show_question()
 	_update_hud()
@@ -316,23 +316,23 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _end_exam() -> void:
 	_running = false
 	var result := session.to_result()
-	var title := "Ujian selesai"
-	var body := "Benar: %d / %d" % [session.correct, ExamSession.QUESTION_COUNT]
+	var title := Tr.t("Ujian selesai")
+	var body := Tr.t("Benar: %d / %d") % [session.correct, ExamSession.QUESTION_COUNT]
 
 	if session.caught:
-		title = "Ketahuan!"
-		body = "Guru menarik lembar jawabanmu."
+		title = Tr.t("Ketahuan!")
+		body = Tr.t("Guru menarik lembar jawabanmu.")
 	elif session.passed():
-		title = "Waktunya mengumpulkan"
-		body = "Benar: %d / %d\nLembar jawaban dikumpulkan." % [session.correct, ExamSession.QUESTION_COUNT]
+		title = Tr.t("Waktunya mengumpulkan")
+		body = Tr.t("Benar: %d / %d\nLembar jawaban dikumpulkan.") % [session.correct, ExamSession.QUESTION_COUNT]
 	elif bool(result["time_up"]):
-		title = "Waktu habis"
+		title = Tr.t("Waktu habis")
 		if session.tier == 1:
-			body = "Benar: %d / %d\nDani menghela napas pelan dan meletakkan pulpennya dengan rapi." % [session.correct, ExamSession.QUESTION_COUNT]
+			body = Tr.t("Benar: %d / %d\nDani menghela napas pelan dan meletakkan pulpennya dengan rapi.") % [session.correct, ExamSession.QUESTION_COUNT]
 		else:
-			body = "Benar: %d / %d\nPulpen berhenti. Waktu sudah habis." % [session.correct, ExamSession.QUESTION_COUNT]
+			body = Tr.t("Benar: %d / %d\nPulpen berhenti. Waktu sudah habis.") % [session.correct, ExamSession.QUESTION_COUNT]
 	elif bool(result["lives_out"]):
-		title = "Kesempatan habis"
-		body = "Benar: %d / %d\nTiga kesalahan sudah terlewati." % [session.correct, ExamSession.QUESTION_COUNT]
+		title = Tr.t("Kesempatan habis")
+		body = Tr.t("Benar: %d / %d\nTiga kesalahan sudah terlewati.") % [session.correct, ExamSession.QUESTION_COUNT]
 
 	_show_result(title, body, result)

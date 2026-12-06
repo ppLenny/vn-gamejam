@@ -8,4 +8,4 @@ var button_text: String = "Lanjut"
 
 
 func _build() -> void:
-	_show_result(title_text, body_text, {}, button_text)
+	_show_result(Tr.t(title_text), body_text, {}, button_text)

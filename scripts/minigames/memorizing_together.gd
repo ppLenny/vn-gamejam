@@ -44,7 +44,7 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 14)
 	_content.add_child(column)
 
-	column.add_child(_make_header("Memorizing Berdua", "Cocokkan pasangan rumus dalam 20 detik. Rakha bantu kasih petunjuk."))
+	column.add_child(_make_header(Tr.t("Memorizing Berdua"), Tr.t("Cocokkan pasangan rumus dalam 20 detik. Rakha bantu kasih petunjuk.")))
 
 	var timer_row := HBoxContainer.new()
 	timer_row.add_theme_constant_override("separation", 12)
@@ -80,7 +80,7 @@ func _build() -> void:
 	var bubble := UITheme.make_panel(12)
 	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rakha_row.add_child(bubble)
-	_rakha_line = UITheme.make_label("Rakha: Siap? Aku bukain satu dulu ya.", 22)
+	_rakha_line = UITheme.make_label(Tr.t("Rakha: Siap? Aku bukain satu dulu ya."), 22)
 	bubble.add_child(_rakha_line)
 
 	_start_game()
@@ -89,8 +89,8 @@ func _build() -> void:
 func _build_cards(grid: GridContainer) -> void:
 	var pairs := MathBank.pick_pairs(PAIR_COUNT)
 	for i in pairs.size():
-		_cards.append({"pair": i, "text": str(pairs[i]["front"])})
-		_cards.append({"pair": i, "text": str(pairs[i]["back"])})
+		_cards.append({"pair": i, "text": Tr.t(str(pairs[i]["front"]))})
+		_cards.append({"pair": i, "text": Tr.t(str(pairs[i]["back"]))})
 	_cards.shuffle()
 
 	for index in _cards.size():
@@ -128,7 +128,7 @@ func _give_hint(correct: bool) -> void:
 	var second: int = pair[1]
 
 	_set_rakha_expression("Happy1" if correct else "Clueless")
-	_rakha_line.text = "Rakha: Nih, yang ini pasangan!" if correct else "Rakha: Kayaknya ini pasangan deh... eh, yakin sih."
+	_rakha_line.text = Tr.t("Rakha: Nih, yang ini pasangan!") if correct else Tr.t("Rakha: Kayaknya ini pasangan deh... eh, yakin sih.")
 	_reveal(first)
 	_reveal(second)
 	await get_tree().create_timer(HINT_REVEAL_TIME).timeout
@@ -138,10 +138,10 @@ func _give_hint(correct: bool) -> void:
 		_hide(second)
 
 	if correct:
-		_rakha_line.text = "Rakha: Sisanya kamu yang cari ya."
+		_rakha_line.text = Tr.t("Rakha: Sisanya kamu yang cari ya.")
 	else:
 		_set_rakha_expression("Laughing")
-		_rakha_line.text = "Rakha: Hahaha, salah. Maaf, otakku lagi error. Lanjut aja!"
+		_rakha_line.text = Tr.t("Rakha: Hahaha, salah. Maaf, otakku lagi error. Lanjut aja!")
 
 
 func _find_hint_pair(correct: bool) -> Array[int]:
@@ -244,6 +244,6 @@ func _set_rakha_expression(expression: String) -> void:
 
 func _end_game(all_matched: bool) -> void:
 	_running = false
-	var title := "Semua cocok!" if all_matched else "Waktu habis!"
-	var body := "Pasangan ditemukan: %d / %d\nRakha: \"Lumayan, ayo lanjut.\"" % [_matched_pairs, PAIR_COUNT]
+	var title := Tr.t("Semua cocok!") if all_matched else Tr.t("Waktu habis!")
+	var body := Tr.t("Pasangan ditemukan: %d / %d\nRakha: \"Lumayan, ayo lanjut.\"") % [_matched_pairs, PAIR_COUNT]
 	_show_result(title, body, {"pairs": _matched_pairs, "total": PAIR_COUNT})

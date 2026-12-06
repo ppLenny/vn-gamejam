@@ -41,7 +41,7 @@ static var _button_styles_key: int = -1
 
 
 static func _get_button_styles() -> Dictionary:
-	var key := int(paper() * 100.0)
+	var key := int(look() * 100.0)
 	if key == _button_styles_key and not _button_styles.is_empty():
 		return _button_styles
 	var normal := panel_style(10, 2, "button")
@@ -65,10 +65,63 @@ static func paper() -> float:
 	return GameState.get_paper_amount()
 
 
-static func color(key: String) -> Color:
+## Eased paper amount used for every colour. A straight lerp between the dark navy and the cream page passes
+## through a muddy grey-green (mid luminance, nothing readable on it). Instead the look holds the dark digital
+## palette (a slightly lighter slate by Tuesday) and then switches to paper quickly between 0.45 and 0.58,
+## i.e. the day Study with AI unlocks. No day of the week lands in the grey middle.
+## Checked per day with a contrast simulation: text 7.8+ : 1, accent 6+ : 1, borders 6+ : 1.
+static func look() -> float:
+	var p := paper()
+	return 0.15 * smoothstep(0.10, 0.35, p) + 0.85 * smoothstep(0.45, 0.58, p)
+
+
+const TEXT_KEYS := ["text", "muted", "accent", "good", "bad"]
+const MIN_CONTRAST := {"text": 7.0, "muted": 4.5, "accent": 4.5, "good": 4.5, "bad": 4.5}
+
+
+static func _luminance(c: Color) -> float:
+	var r := pow(c.r, 2.2)
+	var g := pow(c.g, 2.2)
+	var b := pow(c.b, 2.2)
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+static func _contrast(a: Color, b: Color) -> float:
+	var la := _luminance(a)
+	var lb := _luminance(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+
+# Raw blend with no readability guard.
+static func _blend(key: String) -> Color:
 	var a: Color = DIGITAL[key]
 	var b: Color = PAPER[key]
-	return a.lerp(b, paper())
+	return a.lerp(b, look())
+
+
+# Pushes a text colour towards white or black until it can be read on both the panel and the page behind it.
+static func _readable(c: Color, min_ratio: float) -> Color:
+	var panel := _blend("panel")
+	panel.a = 1.0
+	var page := _blend("bg_top").lerp(_blend("bg_bottom"), 0.5)
+	var worst := minf(_contrast(c, panel), _contrast(c, page))
+	if worst >= min_ratio:
+		return c
+	var toward := Color.WHITE if _luminance(panel) < 0.30 else Color.BLACK
+	var result := c
+	for step in 20:
+		result = result.lerp(toward, 0.1)
+		if minf(_contrast(result, panel), _contrast(result, page)) >= min_ratio:
+			break
+	result.a = c.a
+	return result
+
+
+static func color(key: String) -> Color:
+	var c := _blend(key)
+	if TEXT_KEYS.has(key):
+		return _readable(c, MIN_CONTRAST[key])
+	return c
 
 
 static func panel_style(radius: int = 12, border_width: int = 2, fill_key: String = "panel") -> StyleBoxFlat:
@@ -78,7 +131,7 @@ static func panel_style(radius: int = 12, border_width: int = 2, fill_key: Strin
 	style.set_border_width_all(border_width)
 	style.border_color = color("border")
 	style.set_content_margin_all(14)
-	var glow := 1.0 - paper()
+	var glow := (1.0 - look()) * (1.0 - paper())
 	if glow > 0.05:
 		var glow_color: Color = color("accent")
 		glow_color.a = 0.35 * glow

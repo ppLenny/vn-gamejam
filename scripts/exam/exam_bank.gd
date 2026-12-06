@@ -55,11 +55,13 @@ static func build_questions(tier: int, count: int) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for i in count:
 		var source: Dictionary = pool[i % pool.size()]
-		var options: Array = source["options"].duplicate()
+		var options: Array = []
+		for option in source["options"]:
+			options.append(Tr.t(str(option)))
 		var correct_text := str(options[int(source["answer"])])
 		options.shuffle()
 		result.append({
-			"q": str(source["q"]),
+			"q": Tr.t(str(source["q"])),
 			"options": options,
 			"answer": options.find(correct_text),
 		})

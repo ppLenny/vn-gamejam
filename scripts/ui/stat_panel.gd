@@ -24,12 +24,12 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 8)
 	add_child(column)
 
-	column.add_child(UITheme.make_label("Status Dani", 24, "accent"))
+	column.add_child(UITheme.make_label(Tr.t("Status Dani"), 24, "accent"))
 
 	for row in ROWS:
 		var data: Dictionary = row
 		var header := HBoxContainer.new()
-		var name_label := UITheme.make_label(str(data["label"]), 17)
+		var name_label := UITheme.make_label(Tr.t(str(data["label"])), 17)
 		name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var value_label := UITheme.make_label("", 17, "accent")
@@ -71,14 +71,14 @@ func refresh() -> void:
 
 	var warnings: Array[String] = []
 	if stats.Burnout:
-		warnings.append("Burnout: hasil belajar separuh.")
+		warnings.append(Tr.t("Burnout: hasil belajar separuh."))
 	elif stats.Energy <= StatsDani.LOW_ENERGY_THRESHOLD:
-		warnings.append("Energi rendah: hasil belajar separuh.")
+		warnings.append(Tr.t("Energi rendah: hasil belajar separuh."))
 	_warning_label.text = "\n".join(PackedStringArray(warnings))
 	_warning_label.visible = not warnings.is_empty()
 
-	_projection_label.text = "Proyeksi ujian: Tier %d\nSkor kesiapan: %.1f" % [GameState.get_exam_tier(), GameState.get_readiness_score()]
+	_projection_label.text = Tr.t("Proyeksi ujian: Tier %d\nSkor kesiapan: %.1f") % [GameState.get_exam_tier(), GameState.get_readiness_score()]
 
-	var items := "Contekan: %d   |   AI diam-diam: %d kali" % [GameState.cheat_sheets, GameState.ai_uses]
+	var items := Tr.t("Contekan: %d   |   AI diam-diam: %d kali") % [GameState.cheat_sheets, GameState.ai_uses]
 	_items_label.text = items
 	_items_label.visible = GameState.day >= GameState.DAY_WEDNESDAY

@@ -15,6 +15,7 @@ signal sequence_finished(sequence_id: String)
 signal menu_requested
 
 const STORY_PATH := "res://dialogue/story.json"
+const STORY_PATH_EN := "res://dialogue/story_en.json"
 const SLOT_IDS: Array[String] = ["left", "center", "right"]
 # Portraits are square slots (sprites are 2048x2048, figure cut at the waist on the bottom edge).
 # The slot sits on the bottom of the screen; the text box draws over the cut-off lower part.
@@ -27,7 +28,7 @@ const SKIP_TYPING_MULTIPLIER := 12.0
 const DIM_COLOR := Color(0.55, 0.55, 0.6, 1.0)
 const AUTO_EXTRA_PER_CHAR := 0.02
 
-static var _story_cache: Dictionary = {}
+static var _story_cache: Dictionary = {} # language -> story data
 
 var _sequence_id: String = ""
 var _nodes: Dictionary = {}
@@ -68,18 +69,30 @@ var _toast_tween: Tween
 
 
 static func get_story() -> Dictionary:
-	if _story_cache.is_empty():
-		# Loaded as a resource (not with FileAccess) so it also works in exported builds.
-		var resource := load(STORY_PATH) as JSON
-		if resource == null:
-			push_error("Cannot load %s" % STORY_PATH)
-			return {}
-		var data: Variant = resource.data
-		if typeof(data) == TYPE_DICTIONARY:
-			_story_cache = data
-		else:
-			push_error("%s must contain a JSON object." % STORY_PATH)
-	return _story_cache
+	var language: String = GameSettings.language
+	if _story_cache.has(language):
+		return _story_cache[language]
+	var path := STORY_PATH_EN if language == "en" else STORY_PATH
+	# Loaded as a resource (not with FileAccess) so it also works in exported builds.
+	var resource := load(path) as JSON
+	if resource == null:
+		push_error("Cannot load %s" % path)
+		if path != STORY_PATH:
+			return _load_fallback_story()
+		return {}
+	var data: Variant = resource.data
+	if typeof(data) != TYPE_DICTIONARY:
+		push_error("%s must contain a JSON object." % path)
+		return {}
+	_story_cache[language] = data
+	return data
+
+
+static func _load_fallback_story() -> Dictionary:
+	var resource := load(STORY_PATH) as JSON
+	if resource != null and typeof(resource.data) == TYPE_DICTIONARY:
+		return resource.data
+	return {}
 
 
 static func has_sequence(sequence_id: String) -> bool:
@@ -215,7 +228,7 @@ func _build_top_bar() -> void:
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(bar)
 
-	var history_button := UITheme.make_button("Riwayat", Vector2(96, 38), 17)
+	var history_button := UITheme.make_button(Tr.t("Riwayat"), Vector2(96, 38), 17)
 	history_button.pressed.connect(_toggle_history)
 	bar.add_child(history_button)
 
@@ -249,7 +262,7 @@ func _build_history_panel() -> void:
 	column.add_theme_constant_override("separation", 10)
 	_history_panel.add_child(column)
 
-	column.add_child(UITheme.make_label("Riwayat Dialog", 26, "accent"))
+	column.add_child(UITheme.make_label(Tr.t("Riwayat Dialog"), 26, "accent"))
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -261,7 +274,7 @@ func _build_history_panel() -> void:
 	_history_list.add_theme_constant_override("separation", 10)
 	scroll.add_child(_history_list)
 
-	var close_button := UITheme.make_button("Tutup", Vector2(140, 42), 18)
+	var close_button := UITheme.make_button(Tr.t("Tutup"), Vector2(140, 42), 18)
 	close_button.pressed.connect(_toggle_history)
 	column.add_child(close_button)
 
@@ -270,6 +283,7 @@ func _build_history_panel() -> void:
 
 func _go_to(node_id: String) -> void:
 	_clear_choices()
+	_refresh_nodes() # picks up a language change made from the pause menu
 	if node_id == "" or not _nodes.has(node_id):
 		if node_id != "":
 			push_warning("Dialogue node not found: '%s' in '%s'" % [node_id, _sequence_id])
@@ -278,6 +292,15 @@ func _go_to(node_id: String) -> void:
 	var raw: Dictionary = _nodes[node_id]
 	_current = _resolve(raw)
 	_apply_node(_current)
+
+
+func _refresh_nodes() -> void:
+	var sequences: Dictionary = DialoguePlayer.get_story().get("sequences", {})
+	if sequences.has(_sequence_id):
+		var sequence: Dictionary = sequences[_sequence_id]
+		var fresh: Dictionary = sequence.get("nodes", {})
+		if not fresh.is_empty():
+			_nodes = fresh
 
 
 func _resolve(raw: Dictionary) -> Dictionary:
@@ -353,7 +376,7 @@ func _show_text(node: Dictionary) -> void:
 	_speaker = speaker
 	_full_text = str(node.get("text", ""))
 
-	_name_label.text = speaker
+	_name_label.text = Tr.t(speaker)
 	_name_label.visible = speaker != ""
 	if speaker != "":
 		_name_label.add_theme_color_override("font_color", Art.character_color(speaker).lightened(0.35))
@@ -558,7 +581,7 @@ func _show_effect_toast(effects: Dictionary) -> void:
 			if amount != 0:
 				parts.append("%s %+d" % [LABELS[key], amount])
 	if bool(effects.get("borrowed_ai", false)):
-		parts.append("Skill +%d (pinjaman)" % GameState.AI_BORROWED_GAIN)
+		parts.append(Tr.t("Skill +%d (pinjaman)") % GameState.AI_BORROWED_GAIN)
 	if parts.is_empty():
 		return
 	_toast.text = "  ".join(PackedStringArray(parts))
@@ -595,21 +618,21 @@ func _fx_lumen_solve(question_text: String) -> void:
 	panel.add_child(column)
 
 	column.add_child(UITheme.make_label("LUMEN", 26, "accent"))
-	var question := UITheme.make_label(question_text if question_text != "" else "Soal: integral dari 0 sampai 3 dari 2x dx", 22)
+	var question := UITheme.make_label(question_text if question_text != "" else Tr.t("Soal: integral dari 0 sampai 3 dari 2x dx"), 22)
 	column.add_child(question)
 	var status := UITheme.make_label("Menghitung...", 22, "muted")
 	column.add_child(status)
-	var score := UITheme.make_label("SKOR  0", 28, "good")
+	var score := UITheme.make_label(Tr.t("SKOR  0"), 28, "good")
 	column.add_child(score)
 
 	var fade_in := create_tween()
 	fade_in.tween_property(panel, "modulate:a", 1.0, 0.2)
 	await get_tree().create_timer(0.7).timeout
 
-	status.text = "Selesai dalam 0.01 detik. Jawaban: 9"
+	status.text = Tr.t("Selesai dalam 0.01 detik. Jawaban: 9")
 	status.add_theme_color_override("font_color", UITheme.color("good"))
 	var counter := create_tween()
-	counter.tween_method(func(value: float) -> void: score.text = "SKOR  %d" % int(value), 0.0, 120.0, 0.7)
+	counter.tween_method(func(value: float) -> void: score.text = Tr.t("SKOR  %d") % int(value), 0.0, 120.0, 0.7)
 	await counter.finished
 	await get_tree().create_timer(0.5).timeout
 
@@ -626,6 +649,10 @@ func _fx_notice(text: String) -> void:
 	banner.position.y = -80.0
 	var label := UITheme.make_label(text if text != "" else "Pemberitahuan", 22, "accent")
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Single line: an autowrapping label in a shrink-to-fit banner gets squeezed to one letter per line.
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	banner.custom_minimum_size = Vector2(360, 0)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.add_child(label)
 	_fx_layer.add_child(banner)
 

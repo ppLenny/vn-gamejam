@@ -51,16 +51,17 @@ static func pick_cards(level: int, count: int) -> Array[Dictionary]:
 
 # Returns {"prompt": String, "options": Array[String], "correct": int, "answer": String}.
 static func build_round(card: Dictionary) -> Dictionary:
-	var options: Array[String] = [str(card["answer"])]
+	var answer := Tr.t(str(card["answer"]))
+	var options: Array[String] = [answer]
 	var wrong: Array = card["wrong"]
 	for item in wrong:
-		options.append(str(item))
+		options.append(Tr.t(str(item)))
 	options.shuffle()
 	return {
-		"prompt": str(card["prompt"]),
+		"prompt": Tr.t(str(card["prompt"])),
 		"options": options,
-		"correct": options.find(str(card["answer"])),
-		"answer": str(card["answer"]),
+		"correct": options.find(answer),
+		"answer": answer,
 	}
 
 

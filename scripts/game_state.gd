@@ -135,11 +135,11 @@ func reset() -> void:
 
 
 func get_day_name() -> String:
-	return DAY_NAMES[clampi(day, 0, DAY_NAMES.size() - 1)]
+	return Tr.t(DAY_NAMES[clampi(day, 0, DAY_NAMES.size() - 1)])
 
 
 func get_slot_name() -> String:
-	return SLOT_NAMES[clampi(slot, 0, SLOTS_PER_DAY - 1)]
+	return Tr.t(SLOT_NAMES[clampi(slot, 0, SLOTS_PER_DAY - 1)])
 
 
 func is_prep_day() -> bool:
@@ -206,11 +206,11 @@ func is_activity_unlocked(activity: int) -> bool:
 # Returns {"ok": bool, "reason": String}.
 func can_do_activity(activity: int) -> Dictionary:
 	if not is_prep_day():
-		return {"ok": false, "reason": "Bukan hari persiapan."}
+		return {"ok": false, "reason": Tr.t("Bukan hari persiapan.")}
 	if not is_activity_unlocked(activity):
-		return {"ok": false, "reason": "Belum terbuka."}
+		return {"ok": false, "reason": Tr.t("Belum terbuka.")}
 	if activity == Activity.STUDY_WITH_RAKHA and rakha_studied_today:
-		return {"ok": false, "reason": "Sudah belajar bareng Rakha hari ini."}
+		return {"ok": false, "reason": Tr.t("Sudah belajar bareng Rakha hari ini.")}
 	return {"ok": true, "reason": ""}
 
 
@@ -304,7 +304,7 @@ func log_activity(activity: int) -> void:
 
 
 func get_logged_activity(for_day: int, for_slot: int) -> String:
-	return str(schedule_log.get("%d_%d" % [for_day, for_slot], ""))
+	return Tr.t(str(schedule_log.get("%d_%d" % [for_day, for_slot], "")))
 
 
 func set_flag(flag: String, value: bool = true) -> void:

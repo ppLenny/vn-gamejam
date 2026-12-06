@@ -39,8 +39,8 @@ func _build() -> void:
 	column.add_theme_constant_override("separation", 16)
 	_content.add_child(column)
 
-	var title := "Flashcard Match - Belajar Sendiri" if mode == "study" else "Flashcard Match - Latihan Soal"
-	column.add_child(_make_header(title, "Cocokkan rumus atau konsep dengan penerapannya. Tekan 1-4 atau klik kartu."))
+	var title := Tr.t("Flashcard Match - Belajar Sendiri") if mode == "study" else Tr.t("Flashcard Match - Latihan Soal")
+	column.add_child(_make_header(title, Tr.t("Cocokkan rumus atau konsep dengan penerapannya. Tekan 1-4 atau klik kartu.")))
 
 	var status_row := HBoxContainer.new()
 	_round_label = UITheme.make_label("", 22)
@@ -79,7 +79,7 @@ func _build() -> void:
 func _start_round() -> void:
 	_locked = false
 	_round = MathBank.build_round(_cards[_round_index])
-	_round_label.text = "Ronde %d / %d" % [_round_index + 1, ROUNDS]
+	_round_label.text = Tr.t("Ronde %d / %d") % [_round_index + 1, ROUNDS]
 	_update_mistake_label()
 	_question_label.text = str(_round["prompt"])
 	_feedback_label.text = " "
@@ -92,7 +92,7 @@ func _start_round() -> void:
 
 
 func _update_mistake_label() -> void:
-	_mistake_label.text = "Salah: %d" % _mistakes
+	_mistake_label.text = Tr.t("Salah: %d") % _mistakes
 
 
 func _on_answer_pressed(index: int) -> void:
@@ -105,7 +105,7 @@ func _on_answer_pressed(index: int) -> void:
 	if index == int(_round["correct"]):
 		_locked = true
 		button.modulate = Color(0.55, 1.0, 0.65)
-		_feedback_label.text = "Benar!"
+		_feedback_label.text = Tr.t("Benar!")
 		_feedback_label.add_theme_color_override("font_color", UITheme.color("good"))
 		await get_tree().create_timer(NEXT_ROUND_DELAY).timeout
 		_round_index += 1
@@ -117,7 +117,7 @@ func _on_answer_pressed(index: int) -> void:
 		_mistakes += 1
 		button.disabled = true
 		button.modulate = Color(1.0, 0.5, 0.55)
-		_feedback_label.text = "Belum tepat, coba lagi."
+		_feedback_label.text = Tr.t("Belum tepat, coba lagi.")
 		_feedback_label.add_theme_color_override("font_color", UITheme.color("bad"))
 		_update_mistake_label()
 
@@ -125,8 +125,8 @@ func _on_answer_pressed(index: int) -> void:
 func _finish() -> void:
 	var stars := calculate_stars(_mistakes)
 	var star_text := "★".repeat(stars) + "☆".repeat(3 - stars)
-	var body := "%s\nKesalahan: %d" % [star_text, _mistakes]
-	_show_result("Selesai!", body, {"stars": stars, "mistakes": _mistakes})
+	var body := Tr.t("%s\nKesalahan: %d") % [star_text, _mistakes]
+	_show_result(Tr.t("Selesai!"), body, {"stars": stars, "mistakes": _mistakes})
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
